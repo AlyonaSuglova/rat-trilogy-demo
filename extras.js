@@ -215,20 +215,96 @@ function openEvent(e,returnToGames){
  const kind=e.kind==='moon'?'sleep':e.kind;
  dialog('full','Наблюдение · '+e.title,`<div class="actionModal"><div class="moment-top">${btn('close','back',backLabel)}<span>Том ${ID(e.v+1)} · ${getVol().chapters[e.c].short}</span>${kind==='vinyl'?btn('toggleSound',S.sound?'sound':'mute',S.sound?'Выключить звук':'Включить звук'):'<span></span>'}</div><div id="ritual"></div>
  <footer>${act('close',`${backLabel} ${ico('arrow',19)}`,'pill')}</footer></div>`);
- let track,complete=false;
- if(kind==='vinyl'){
-  track=selectAudio(e.v===3?2:e.v,true);track.muted=!S.sound;
-  const toggle=$('[data-do=toggleSound]');
-  const start=()=>{if(!S.sound)return;track.play().catch(()=>{if(!modal.open)return;toggle.innerHTML=ico('play');toggle.title='Запустить звук';toggle.setAttribute('aria-label',toggle.title)})};
-  toggle.onclick=()=>{if(complete)track=player;if(toggle.title==='Запустить звук'){S.sound=true}else S.sound=!S.sound;
-   track.muted=!S.sound;ritual.setMuted?.(!S.sound);toggle.innerHTML=ico(S.sound?'sound':'mute');toggle.title=S.sound?'Выключить звук':'Включить звук';toggle.setAttribute('aria-label',toggle.title);persist();if(complete){if(S.sound)start();else track.pause();refreshMusic()}};
-  $('#ritual').addEventListener('pointerdown',()=>{if(S.sound&&!complete){track.muted=true;track.play().then(()=>{if(!complete){track.pause();track.currentTime=0}track.muted=!S.sound}).catch(()=>{})}},{once:true});
+ const host=$('#ritual'),toggle=$('[data-do=toggleSound]',modal);
+ const events=new AbortController();
+ let complete=false,attempt=0;
+ // Select the very same audio element used by the reader, inside the tap
+ // opening the episode. A swipe or tilt may finish long after that tap.
+ const record=selectAudio(0,true);
+ const live=()=>!events.signal.aborted&&player===record;
+ function prime(){
+   if(!S.sound)return;
+   const ticket=++attempt;
+   record.muted=true;
+   record.play().then(()=>{
+     if(!live()||complete||attempt!==ticket)return;
+     record.pause();
+     record.currentTime=0;
+   }).catch(()=>{}); // The audible play below has an explicit retry path.
  }
- const ritual=mountRitual($('#ritual'),kind,{volume:e.v,muted:!S.sound,reduced:reduced(),complete(){
-   complete=true;remember(e);if(track){refreshMusic();$('.actionModal footer').insertAdjacentHTML('afterbegin',act('music',ico('vinyl',16)+' Музыка','pill musicLink'))}if(track&&S.sound){track.muted=false;track.currentTime=0;track.play().catch(()=>{const t=$('[data-do=toggleSound]');if(!t)return;t.innerHTML=ico('play');t.title='Запустить звук';t.setAttribute('aria-label',t.title)})}
-   $('.actionModal').classList.add('done')
+ function label(action,icon){
+   toggle.title=action;
+   toggle.setAttribute('aria-label',action);
+   toggle.innerHTML=ico(icon);
+ }
+ function paused(){
+   ritual.setMuted(true);
+   const action=S.sound?'Запустить звук':'Включить звук';
+   if(S.sound){
+     label(action,'play');
+     $('.rt-description',host).textContent=record.error?'Не удалось загрузить запись. Попробуйте ещё раз':'Нажмите «Запустить звук», чтобы услышать музыку';
+   }
+   const status=$('.rt-finished',host);
+   status.innerHTML=act('playRecord',ico('play',18)+action,'rt-option');
+   $('button',status).onclick=enable;
+ }
+ function start(){
+   const ticket=++attempt;
+   if(record.error)record.load();
+   record.muted=false;
+   record.volume=readingAudio.level();
+   const current=()=>live()&&ticket===attempt&&S.sound;
+   const promise=record.play();
+   $('.rt-title',host).textContent='Пластинка крутится';
+   $('.rt-description',host).textContent='Игла опустилась на дорожку';
+   $('.rt-finished',host).textContent='33⅓ об/мин';
+   promise.then(()=>{
+     if(!current())return;
+     if(record.paused){paused();return}
+     ritual.setMuted(false);
+     label('Выключить звук','sound');
+   }).catch(()=>{if(current())paused()});
+ }
+ function enable(){
+   S.sound=true;
+   if(!readingAudio.level())S.volume=.72;
+   persist();
+   label('Выключить звук','sound');
+   if(complete)start();
+   else prime();
+ }
+ toggle.onclick=()=>{
+   if(!S.sound||(complete&&record.paused)){enable();return}
+   ++attempt;
+   S.sound=false;
+   record.muted=true;
+   record.pause();
+   label('Включить звук','mute');
+   persist();
+   if(complete)paused();
+   refreshMusic();
+ };
+ // If the device interrupts playback, the reader can resume in one tap.
+ record.addEventListener('pause',()=>{
+   if(live()&&complete&&S.sound&&record.paused)paused()
+ },{signal:events.signal});
+ prime();
+ const ritual=mountRitual(host,kind,{volume:e.v,muted:!S.sound,reduced:reduced(),complete(){
+   complete=true;
+   remember(e);
+   $('.actionModal').classList.add('done');
+   $('.actionModal footer').insertAdjacentHTML('afterbegin',act('music',ico('vinyl',16)+' Музыка','pill musicLink'));
+   record.currentTime=0;
+   if(S.sound)enable();else paused();
+   refreshMusic();
  }});
- disposeDialog=()=>{ritual.destroy();if(track&&!complete)track.pause();refreshMusic()}
+ disposeDialog=()=>{
+   events.abort();
+   ritual.destroy();
+   if(!complete)record.pause();
+   refreshMusic();
+ };
+
 }
 function stats(){
  const total=S.seen.flat().length,all=BOOKS.reduce((a,b)=>a+b.pages,0),v=state.v;

@@ -1,7 +1,7 @@
 
 'use strict';
 const recordings=[
- {id:'0-479',src:'assets/port.mp3',name:'У порта',scene:'Магазин пластинок',chapter:guideMode?'Том 01 · Эпизод 5':'Том 01 · Глава 15'},
+ {id:'0-479',src:'assets/port.mp3?v=7caea919cf92',name:'У порта',scene:'Магазин пластинок',chapter:guideMode?'Том 01 · Эпизод 5':'Том 01 · Глава 15'},
 ];
 const artistImages=[
  ["assets/artists/00.jpg", "Fotopersbureau De Boer", "https://commons.wikimedia.org/wiki/File:Performance_of_Johnny_Hallyday%2C_1963_-_08.jpg", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/"],
@@ -319,7 +319,7 @@ const readingAudio=(()=>{
    if(!auto){S.sound=true;if(!level())S.volume=.72}
    const remaining=from.duration-from.currentTime;
    const duration=from.paused||rec.local||queue[playingIndex].local||!Number.isFinite(remaining)?0:Math.min(remaining,auto?lead(playingIndex):.7);
-   to.currentTime=index===1&&(!auto||remaining<3)?3.6:0;
+   to.currentTime=0;
    to.muted=false;
    to.volume=duration>0?0:level();
    to.loop=repeat==='one';
@@ -507,7 +507,7 @@ window.primeJukebox=function primeJukebox(){
    modal.removeEventListener('close',cancel);
    releasePrime=null
  };
- selectAudio(1);
+ selectAudio(0);
  if(player.paused||player.muted)readingAudio.toggle()
 };
 // A second native modal keeps the bar canvas, camera and its listeners mounted.
@@ -555,7 +555,7 @@ function musicRoom(overlay=null){
      sheetLayer.onclick=e=>{if(e.target===sheetLayer||e.target.closest('[data-do=visitBack]'))exit()}
    }else sheet(title,`${message}<div class="obActions">${act('chapterMusic',`К главе ${ico('arrow',17)}`,'pill')}${act('close','Закрыть','textlink')}</div>`);
    $('[data-do=chapterMusic]').onclick=()=>{
-     const [v,p]=state.v===3?[3,1614]:recordings[state.v===1?1:0].id.split('-').map(Number);
+     const [v,p]=recordings[0].id.split('-').map(Number);
      openRead(v,chapterFor(v,readingAnchor(v,p)),readingAnchor(v,p))
    };
    return
@@ -575,7 +575,7 @@ function musicRoom(overlay=null){
    const link=(href,txt)=>`<a href="${href}" target="_blank" rel="noopener noreferrer">${esc(txt)}</a>`;
    return `<p>${link(url,author)} · ${terms?link(terms,license):license}</p>`
  }
- if(!player)selectAudio(recordings[S.disc]?S.disc:state.v===3?2:0);
+ if(!player)selectAudio(0);
  const priority=[found.find(a=>a.photo===lastArtist?.photo),TRIAL&&state.v===3&&found.find(a=>a.photo===22),TRIAL&&found.find(a=>a.photo===18),found.find(a=>a.v===state.v&&a.v+'-'+a.p===musicQueue[playingIndex].id),found.find(a=>a.v===state.v)];
  let current=Math.max(0,found.indexOf(priority.find(a=>found.includes(a))));
  const skip=`<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5Q5 4 6 4.6L16 11Q17.5 12 16 13L6 19.4Q5 20 5 19Z"/><rect x="17" y="4" width="2.1" height="16" rx="1"/></svg>`;
@@ -941,7 +941,7 @@ function musicRoom(overlay=null){
  if(overlay)overlay.clean(dispose);else disposeDialog=dispose;
  if(jukebox){
    releasePrime?.();
-   selectAudio(1);
+   selectAudio(0);
    if(player.paused||player.muted)readingAudio.toggle()
  }
 }
