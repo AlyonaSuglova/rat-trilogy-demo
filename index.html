@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="Пробный фрагмент интерактивного путеводителя по книге «Слушай песню ветра». Шесть эпизодов, бар Джея, радио, пластинка и пинбол.">
+<title>Трилогия Крысы · Харуки Мураками</title>
+<!-- launch:start -->
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="assets/icons/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Трилогия">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="assets/icons/start-750x1334.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/icons/start-1242x2208.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/icons/start-1125x2436.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/icons/start-1170x2532.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/icons/start-1179x2556.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/icons/start-1206x2622.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="assets/icons/start-828x1792.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/icons/start-1242x2688.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/icons/start-1284x2778.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/icons/start-1290x2796.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="assets/icons/start-1320x2868.jpg">
+<style>
+body{margin:0;background:#09090b}
+#launch{
+ --base:#000;--copy:#faf9ff;--shine:#82eaff;
+ position:fixed;inset:0;z-index:2147483600;color:var(--copy);overflow:hidden;
+ font:400 16px/1.26 "Helvetica Neue",Helvetica,Arial,sans-serif;
+ -webkit-user-select:none;user-select:none;touch-action:manipulation;text-align:center;isolation:isolate
+}
+#launchSky{position:absolute;inset:0;background:#000;z-index:-1}
+#launchWord{
+ position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;opacity:0;
+ font:700 clamp(15px,4.35vw,22px)/1 "Helvetica Neue",Helvetica,Arial,sans-serif;
+ letter-spacing:.024em;text-transform:uppercase;color:#fff;text-shadow:0 1px 15px #10113b40
+}
+#launch[data-ready] #launchFoot{display:none}
+#launch[data-still] #launchSky{background:#09090b}
+.planet.forming:before,.planet.forming i{
+ animation:wobble 10s ease-in-out infinite alternate,traceOrbit .55s 1.27s cubic-bezier(.36,0,.24,1) both
+}
+@keyframes traceOrbit{from{opacity:0}to{opacity:1}}
+.dawnBlack{position:absolute;inset:0;background:#000;pointer-events:none}
+/* The colour travels through the same sphere and behind its orbit.
+   The light maps are painted once. Only transform and opacity move. */
+.planet .dawnHalo,.planet .dawnLens,.planet .dawnLens b,.planet .dawnLens:after{
+ display:block;position:absolute;pointer-events:none;will-change:transform,opacity
+}
+.planet .dawnHalo{
+ inset:-39%;z-index:-2;border-radius:50%;
+ background:conic-gradient(from 6deg,#4648ff,#827aff 12%,#ffd1a4 24%,#ff6530 36%,#ff7041 49%,#ffe8bd 61%,#7570ff 75%,#3e2be5 92%,#4648ff);
+ -webkit-mask:radial-gradient(closest-side,transparent 45%,#0007 52%,#000 56%,#000a 60%,#0004 69%,#0001 82%,transparent 100%);
+ mask:radial-gradient(closest-side,transparent 45%,#0007 52%,#000 56%,#000a 60%,#0004 69%,#0001 82%,transparent 100%)
+}
+.planet .dawnLens{inset:0;border-radius:50%;overflow:hidden;isolation:isolate;transform:translateZ(0)}
+.planet .dawnLens b{
+ width:180%;height:330%;top:-115%;left:-40%;
+ background:
+ radial-gradient(ellipse 35% 12% at 60% 19%,#fffbdd,transparent 98%),
+ radial-gradient(ellipse 46% 12% at 31% 33%,#968eff,transparent 98%),
+ radial-gradient(ellipse 38% 13% at 63% 46%,#4434d5,transparent 98%),
+ radial-gradient(ellipse 52% 12% at 37% 61%,#fff,transparent 98%),
+ radial-gradient(ellipse 31% 12% at 61% 73%,#ffe180,transparent 98%),
+ radial-gradient(ellipse 38% 8% at 29% 87%,#536aff,transparent 98%),
+ linear-gradient(176deg,#4c3bcd 2%,#111039 9%,#454bdf 18%,#fcffff 26%,#fff7a1 31%,#ff6b34 39%,#ec4f2e 43%,#8a70ff 55%,#fffdef 61%,#ffc567 67%,#fa603a 74%,#421d5e 80%,#171655 88%,#6863fa 100%)
+}
+.planet .dawnLens:after{content:'';inset:0;border-radius:50%;
+ background:radial-gradient(closest-side,transparent 72%,#ffffff18 84%,#fffff965 95%,#fffde19a 98%,#ffc78d);
+ box-shadow:inset 4px -6px 12px #fff3bd9e,inset -3px 4px 10px #483beb
+}
+#launchFoot{display:none}
+.launchWave{
+ position:absolute;width:196%;height:88%;left:-48%;top:6%;opacity:0;
+ background:radial-gradient(ellipse 69% 26% at 48% 50%,#fffff0 1%,#f2ffbc 7%,var(--horizon) 15%,#aff3ffd9 32%,#8472ffed 51%,#554bffd9 60%,#7356f848 78%,transparent 100%)
+}
+.launchWave.returnWave{
+ background:radial-gradient(ellipse 70% 22% at 54% 50%,#fff5dc 2%,#ffd1afec 11%,#f5a1ffdb 22%,#9356feef 43%,var(--mid) 51%,#7284ff70 68%,transparent)
+}
+#launchFoot{position:absolute;left:50%;transform:translateX(-50%);animation:editionRise .22s .65s both}
+#launchFoot{bottom:max(calc(env(safe-area-inset-bottom) + 22px),7%);width:clamp(124px,38vw,198px)}
+#launchRail{display:block;position:relative;height:10px;overflow:hidden;background:currentColor;opacity:.9;mask:repeating-linear-gradient(90deg,black 0 1.5px,transparent 1.5px 6px);-webkit-mask:repeating-linear-gradient(90deg,black 0 1.5px,transparent 1.5px 6px)}
+#launchRail:before{content:'';position:absolute;inset:0;background:var(--base);opacity:.75}
+#launchRail:after{content:'';position:absolute;inset:0;background:var(--shine);transform:scaleX(var(--loaded,0));transform-origin:left center;transition:transform .18s cubic-bezier(.17,.61,.18,1)}
+#launchState{display:block;color:var(--copy);font-size:14px;letter-spacing:-.015em;white-space:nowrap;opacity:0;animation:editionRise .3s .8s both;position:absolute;top:20px;left:0;right:0}
+#launch[data-ready] #launchState{display:none}
+#launch[data-failed] #launchFoot{animation:none;width:100%;bottom:4%}
+#launch[data-failed] #launchRail{display:none}
+#launch[data-failed] #launchState{animation:none;opacity:1;position:static}
+#launchRetry{background:var(--shine);color:var(--base);font:500 16px "Helvetica Neue",Helvetica,Arial,sans-serif;border:0;border-radius:32px;margin-top:12px;padding:12px 24px}
+@keyframes editionRise{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
+#launch[data-still] *,#launch[data-still] :after{animation:none;transition:none}
+#launch[data-still] #launchState{opacity:1}
+@media(prefers-reduced-motion:reduce){#launch *,#launch :after{animation:none;transition:none}#launchState{opacity:1}}
+
+</style>
+</head>
+<body>
+<div id="launch" role="status" aria-live="polite">
+<div id="launchSky"></div>
+<span id="launchWord" aria-hidden="true">Трилогия Крысы</span>
+<div id="launchFoot"><span id="launchRail" aria-hidden="true"></span><span id="launchState">Открываем книги</span><button hidden id="launchRetry" type="button">Попробовать снова</button></div>
+</div>
+<script>// Runs before the book files. Keep this layer independent of routing and reading progress.
+window.editionLaunch=(()=>{
+ const layer=document.getElementById('launch'), retry=document.getElementById('launchRetry');
+ const intro=new URLSearchParams(location.search).get('intro');
+ const show=intro==='1';
+ const nav=performance.getEntriesByType('navigation')[0];
+ const direct=location.hash && !location.hash.startsWith('#library/');
+ let still=matchMedia('(prefers-reduced-motion: reduce)').matches,again=false;
+ try{
+   const settings=JSON.parse(localStorage.getItem(location.pathname.endsWith('test.html')?'rat-review-2':'rat-wind-demo-v1')||'{}');
+   layer.dataset.theme=settings.theme||'night';
+   still=still||settings.reduced;
+   again=!!sessionStorage.getItem('trilogy-intro')
+ }catch{}
+ const hide=direct||(!show&&(nav?.type==='back_forward'||again));
+ if(hide)layer.hidden=true;
+ if(still)layer.setAttribute('data-still','');
+ let loaded=0,ended=false,failed=false,ready=false,timeout;
+ function progress(e){
+   if(e.target.tagName==='SCRIPT'&&e.target.src){
+     if(e.type==='error')fail();
+     else layer.style.setProperty('--loaded',Math.min(1,++loaded/30))
+   }
+ }
+ function cleanup(){
+   document.removeEventListener('load',progress,true);
+   document.removeEventListener('error',progress,true);
+   clearTimeout(timeout)
+ }
+ function fail(){
+   if(ready||failed)return;
+   cleanup();failed=true;layer.hidden=false;
+   layer.setAttribute('data-failed','');
+   document.getElementById('launchState').textContent='Не удалось открыть книги';
+   retry.hidden=false
+ }
+ retry.onclick=()=>location.reload();
+ document.addEventListener('load',progress,true);
+ document.addEventListener('error',progress,true);
+ timeout=setTimeout(()=>{if(!ready){retry.hidden=false;layer.setAttribute('data-failed','');document.getElementById('launchState').textContent='Книги всё ещё загружаются'}},16000);
+ const running=[],extras=[];
+ let sphere;
+ const active=!!(!hide&&!still&&layer.animate&&!document.hidden);
+ function remove(){
+   if(ended)return;
+   ended=true;cleanup();
+   window.removeEventListener('pagehide',remove);
+   for(const a of running)a.cancel();
+   for(const el of extras)el.remove();
+   sphere?.classList.remove('forming');
+   layer.remove();delete window.editionLaunch
+ }
+ function finish(){
+   cleanup();if(failed)return;
+   ready=true;
+   if(hide||document.hidden)return remove();
+   try{sessionStorage.setItem('trilogy-intro','1')}catch{}
+   const planet=document.querySelector('#app .volumes .sky .planet');
+   if(!active||!planet)return remove();
+   const sky=planet.parentElement,home=sky.parentElement;
+   const box=planet.getBoundingClientRect(),area=sky.getBoundingClientRect();
+   const x=area.left+.5*area.width-box.left-box.width*.5;
+   const y=area.top+.5*area.height-box.top-box.height*.5;
+   const duration=2480;
+   const fill=Math.max(2.4,1.08*Math.hypot(area.width,area.height)/Math.max(1,box.width));
+   sphere=planet;
+   planet.classList.add('forming');
+   const black=document.createElement('span');
+   black.className='dawnBlack';sky.insertBefore(black,planet);extras.push(black);
+   // All elements share the same animation clock. Keep the orbital line,
+   // highlights and interactive parallax alive while the light settles.
+   layer.setAttribute('data-ready','');
+   layer.setAttribute('aria-hidden','true');
+   const halo=document.createElement('span'),lens=document.createElement('span');
+   const fluid=document.createElement('b');
+   halo.className='dawnHalo';lens.className='dawnLens';lens.append(fluid);
+   planet.firstElementChild.append(lens);planet.append(halo);extras.push(lens,halo);
+   const glide='cubic-bezier(.36,0,.24,1)';
+   const settle='cubic-bezier(.32,0,.18,1)';
+   function play(node,frames,ms,delay=0,easing=glide,composite='replace'){
+     const a=node.animate(frames,{duration:ms,delay,easing,fill:'both',id:'launch',composite});
+     running.push(a);
+     return a
+   }
+   // Fade in from black. The light filling the screen is the surface of
+   // the sphere, seen close up. No swap of artwork or scaling of the orbit.
+   play(document.getElementById('launchSky'),[{opacity:1},{opacity:0}],1230,0,'cubic-bezier(.4,.02,.4,1)');
+   play(document.getElementById('launchWord'),[
+     {opacity:0,easing:glide},{opacity:.94,offset:.36,easing:glide},
+     {opacity:.94,offset:.56,easing:glide},{opacity:0}
+   ],1000,45,'linear');
+   play(black,[{opacity:1},{opacity:0}],984,1440,'cubic-bezier(.45,0,.29,1)');
+   // One continuous focus pull, then a soft transfer to the live sky.
+   const focus='cubic-bezier(.43,0,.20,1)';
+   for(const part of [planet.firstElementChild,halo]){
+     play(part,[{scale:String(fill)},{scale:'1'}],1140,402,focus)
+   }
+   play(halo,[{transform:'rotate(-24deg)'},{transform:'rotate(166deg)'}],1840,0,'cubic-bezier(.27,.12,.19,1)');
+   play(halo,[{opacity:.98},{opacity:0}],800,1440);
+   play(fluid,[{transform:'rotate(-8deg) translate3d(0,-29%,0)'},{transform:'rotate(14deg) translate3d(0,29%,0)'}],1860,0,'cubic-bezier(.36,.14,.40,.96)');
+   play(lens,[{opacity:1},{opacity:0}],716,1330);
+   const flight=play(planet,[
+     {transform:'translate3d('+x+'px,'+y+'px,0)'},
+     {transform:'translate3d(0,0,0)'}
+   ],duration-1250,1250,'cubic-bezier(.44,0,.19,1)','add');
+   for(const [selector,start,dy] of [['.mast',1660,5],['.heroCopy',1720,10],['.files',1800,15],['.dock',1860,9]]){
+     const el=home.querySelector(selector);
+     if(el)play(el,[{opacity:0,translate:'0 '+dy+'px'},{opacity:1,translate:'0 0'}],604,start,settle)
+   }
+   // A tap accelerates the remaining motion instead of cutting to a new frame.
+   function fastForward(){
+     for(const a of running)if(a.playState==='running')a.updatePlaybackRate(3)
+   }
+   layer.addEventListener('pointerdown',fastForward,{once:true});
+   const release=play(layer,[{opacity:1},{opacity:0}],180,1480);
+   release.onfinish=()=>{layer.style.pointerEvents='none'};
+   window.addEventListener('pagehide',remove);
+   flight.onfinish=flight.oncancel=remove;
+   timeout=setTimeout(remove,duration+200)
+ }
+ return {active,finish,fail}
+})();
+</script>
+<!-- launch:end -->
+<link rel="stylesheet" href="fonts.css?v=fa95e14c7755">
+<link rel="stylesheet" href="design.css?v=312981c44618">
+<link rel="stylesheet" href="reader.css?v=1c70cbd6eb36">
+<link rel="stylesheet" href="notebook.css?v=a21f8ff86563">
+<link rel="stylesheet" href="rituals.css?v=c96edd64e8a6">
+<link rel="stylesheet" href="visit.css?v=6225b2edf947">
+<link rel="stylesheet" href="typewriter.css?v=a153b69ff347">
+<link rel="stylesheet" href="scan.css?v=34d1aba4e660">
+<link rel="stylesheet" href="music.css?v=52ca3b7c7d61">
+<link rel="stylesheet" href="pinball.css?v=fabb11f0e4c4">
+<link rel="stylesheet" href="theme.css?v=e9a0a972ec67">
+
+<link rel="stylesheet" href="volumes.css?v=391be89a45fc">
+<link rel="stylesheet" href="contents.css?v=32899a05a55d">
+
+<link rel="stylesheet" href="journal.css?v=09ed159d275d">
+<link rel="stylesheet" href="margins.css?v=77f25fa9eb51">
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="games.css?v=50d8bb2e5538">
+
+<link rel="stylesheet" href="folio.css?v=8f44e09553be">
+<link rel="stylesheet" href="awards.css?v=cfb6abb483ba">
+<link rel="stylesheet" href="archive.css?v=8a83a4be36b2">
+<link rel="stylesheet" href="glide.css?v=8d2c6ca8e34e">
+<link rel="stylesheet" href="fluid.css?v=64429f4973e7">
+<link rel="stylesheet" href="edition.css?v=35ad30f94283">
+<link rel="stylesheet" href="wide.css?v=e8ce492ecf16">
+<link rel="stylesheet" href="reading-wide.css?v=a1549cf742e7">
+<link rel="stylesheet" href="collection-wide.css?v=f27e572ee1e7">
+<link rel="stylesheet" href="scenes-wide.css?v=2f60d41feb2e">
+<link rel="stylesheet" href="demo-sections.css?v=85e6405f88b4">
+<link rel="stylesheet" href="demo.css?v=a8299dd3c51a">
+<main id="app"></main>
+<dialog id="dialog" aria-label="Подробности"></dialog>
+<div id="tip" role="status" aria-live="polite"></div>
+<div id="tools" hidden></div>
+<script src="guide.js?v=64b3aaa4bb58"></script>
+
+
+
+
+
+<script src="data.js?v=1c96464b042b"></script>
+<script src="app.js?v=3cfb1ef90bfa"></script>
+<script src="notebook.js?v=38f3cc8ab740"></script>
+<script src="story.js?v=6e80a54c4478"></script>
+<script src="reader.js?v=50e9b12043a0"></script>
+<script src="extras.js?v=85e09d7b700b"></script>
+
+<script src="rituals.js?v=492d95599556"></script>
+<script src="typewriter.js?v=979d09688b36"></script>
+
+<script src="scan.js?v=e80a442a78b7"></script>
+<script src="music.js?v=52ceb978339e"></script>
+
+<script src="materials.js?v=fbc14ca3a9d7"></script>
+<script src="bar.js?v=125849f80ef1"></script>
+<script src="pinball.js?v=d597f85e3dde"></script>
+<script src="bar-archive.js?v=e71037c7f122"></script>
+
+<script src="visit.js?v=d1b3ed326ac8"></script>
+
+<script src="games.js?v=7f815b7e5ec1"></script>
+<script src="folio.js?v=35d1a6d59fc8"></script>
+<script src="awards.js?v=7fdb242933f1"></script>
+<script src="glide.js?v=09bb1c66b7bd"></script>
+<script src="fluid.js?v=01dc87013666"></script>
+<script>try{startApp();window.editionLaunch.finish()}catch(err){window.editionLaunch?.fail();throw err}</script>
+</body></html>

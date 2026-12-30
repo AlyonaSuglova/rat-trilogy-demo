@@ -1,0 +1,276 @@
+
+/* Оглавление и сведения об издании. */
+.islandScene iframe{display:block;width:100%;height:100%;border:0}
+.islandScene>.ib{position:absolute;left:4vw;top:max(18px,env(safe-area-inset-top));background:#0b0a1cb0;border:1px solid #fff4;color:#fff}
+.storyLinks{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:clamp(10px,2.4dvh,26px)}
+.storyLinks button{display:inline-flex;align-items:center;gap:8px;padding:0 16px;min-height:40px;border-radius:26px;background:var(--well);color:var(--copy);font-size:clamp(14px,1.3vw,17px);letter-spacing:-.034em;border:1px solid var(--stroke);transition:background .3s,color .3s}
+.storyLinks button:is(:hover,:active){background:var(--copy);color:var(--surface)}
+@media(max-width:799px){.storyLinks{margin:clamp(16px,2.4dvh,26px) 0 0}.storyLinks button{padding-inline:13px;font-size:14px;min-height:38px}}
+@media(max-height:520px){.storyLinks{margin:9px 0 0;gap:4px}.storyLinks button{min-height:31px;padding-inline:8px;font-size:12px}}
+.fileInside .countNum.yearFact{font-size:min(14.5cqw,14.4cqh)}
+/* Contact sheet. A shared ink and paper system, with separate day/night exposures. */
+.dashboard{
+ --paper:#17161f;--print:#f5f5ff;--separator:#ffffff20;
+ background:radial-gradient(ellipse at 68% 0%,color-mix(in srgb,var(--mid) 22%,transparent),transparent 40%),#0a0a0e;
+ padding-inline:max(clamp(16px,4.6vw,65px),calc((100vw - 1060px) / 2));
+}
+body:not([data-paper=night]) .journal-layout.dashboard{
+ --paper:#fcfcfc;--print:#14151b;--separator:#251b3b14;
+ background:radial-gradient(ellipse at 91% -14%,color-mix(in srgb,var(--mid) 14%,transparent),transparent 51%),var(--leaf);
+}
+body[data-paper=mist] .journal-layout.dashboard{--paper:#efedf5}
+.dashboard .dashTop{margin:4px 1px clamp(16px,2.4dvh,26px);align-items:center}
+.dashboard .dashTop h1{font-size:clamp(34px,7vw,62px);font-weight:400;letter-spacing:-.045em}
+.dashboard .dashTop .dashProgress{display:grid;grid-template-columns:repeat(3,auto);align-items:center;gap:6px;min-width:57px;font:420 clamp(12px,1.34vw,16px)/1 var(--mono);letter-spacing:-.035em;color:var(--copy);text-align:center}
+.dashboard .dashProgress b{font-weight:340;color:var(--low)}
+.dashboard .dashProgress i{display:flex;gap:3px;grid-column:1/-1}
+.dashboard .dashProgress u{display:block;height:4px;flex:1;background:var(--separator);border-radius:1px}
+.dashboard .dashProgress .found{background:var(--under)}
+/* Both rows share four optical centres and the same rail inset. */
+.dashboard .booksBar,.dashboard .dashFilters,.dashboard .bookInk{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch
+}
+.dashboard .booksBar,.dashboard .dashFilters{padding-inline:4px;flex-shrink:0}
+.dashboard .dashFilters{margin:4px 0 8px}
+.dashboard .dashFilters:has(button[hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
+.dashboard .dashFilters button{
+ display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;
+ font-size:clamp(14px,1.5vw,17px);letter-spacing:-.03em;white-space:nowrap;line-height:1.2;
+ transition:color .25s,text-decoration-color .35s
+}
+.dashboard .dashFilters .music-nav{gap:5px}
+.dashboard .dashScroller{margin-bottom:13px;padding:1px 1px 2px;scroll-padding-bottom:6px;scroll-snap-type:y proximity}
+.dashboard .tiles{gap:clamp(10px,2.8vw,16px)}
+.dashboard .plate{
+ position:relative;container-type:inline-size;isolation:isolate;aspect-ratio:1;border-radius:17%;
+ color:#fffbee;animation:proofIn .53s cubic-bezier(.19,.82,.22,1) min(140ms,calc(26ms * var(--order))) backwards;
+ scroll-snap-align:start;touch-action:pan-y pinch-zoom;
+}
+.dashboard .episodeTile{
+ position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;isolation:isolate;color:inherit;
+ background:#211b23;border-radius:inherit;box-shadow:none;
+ animation:none;transform-origin:50% 70%;transition:scale .32s var(--ease);
+ touch-action:pan-y pinch-zoom
+}
+.dashboard .episodeTile:after{
+ border:1px solid #fff1;
+ background:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h170v170H0z' opacity='.16'/%3E%3C/svg%3E");
+}
+.dashboard .episodeTile:focus-visible{outline-offset:-3px}
+.dashboard .plateInfo{
+ position:absolute;top:max(0px,14.4cqw - 22px);right:max(0px,14.4cqw - 22px);width:44px;height:44px;display:grid;place-items:center;touch-action:pan-y pinch-zoom;
+ border-radius:50%;opacity:.94;transition:opacity .24s,scale .25s var(--ease)
+}
+.dashboard .plateInfo svg{width:clamp(18px,12cqw,26px);height:auto;filter:drop-shadow(0 1px 3px #14070a)}
+.dashboard .plateInfo:focus-visible{outline-offset:-6px}
+.dashboard .tileArt{
+ display:block;position:absolute;isolation:isolate;overflow:hidden;pointer-events:none;
+ background:#231315;transform-origin:50% 47%;transition:transform .65s var(--ease);
+}
+.dashboard .tileArt img{transform:translateY(var(--pan)) scale(var(--zoom));object-fit:cover}
+.dashboard .tileArt .frame{
+ position:absolute;inset:0;width:100%;height:100%;
+ translate:calc(var(--dx,0)*5%) calc(var(--dy,0)*4%);
+ animation:latentPrint 9.5s cubic-bezier(.4,0,.4,1) infinite alternate;
+ animation-delay:calc(-1.9s * var(--order));transition:translate .52s var(--ease)
+}
+.dashboard .plate:has(.plateInfo) .tileArt:before{
+ content:"";position:absolute;inset:0;z-index:1;
+ background:radial-gradient(ellipse 32px 26px at 85.6% 14.4%,#18081cad,transparent);
+}
+.dashboard .tileArt:after{
+ background:linear-gradient(180deg,#100919cb,#1009197a 15%,transparent 31%,transparent 54%,#0d071b9c 80%,#0d071be3);
+}
+.dashboard .episodeTile.locked .tileArt{
+ filter:blur(clamp(7px,5cqw,15px)) saturate(1.09) brightness(.85);scale:1.28
+}
+.dashboard .episodeTile.locked:before{
+ content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse 52% 42% at center,#100b21a8 8%,transparent)
+}
+.dashboard .tileCaption{
+ position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;
+ justify-content:space-between;text-align:center;gap:3.1cqw;text-transform:uppercase;padding:11.2% 2% 10.1%;
+ color:#fffaf0;pointer-events:none;text-shadow:0 1px 3px #160f2291,0 0 15px #1a0e268c
+}
+.dashboard .tileKind{
+ position:static;color:inherit;opacity:.94;font:455 clamp(10px,6.35cqw,15px)/1 Onest;
+ letter-spacing:.004em;white-space:nowrap;pointer-events:none;text-shadow:inherit
+}
+.dashboard .tileCaption strong{
+ font:400 clamp(14px,10.1cqw,28px)/1 var(--headline);
+ letter-spacing:-.043em;white-space:nowrap;text-shadow:inherit
+}
+.dashboard .tileLock{
+ display:grid;place-items:center;order:-1;
+ color:inherit;background:none;box-shadow:none;
+ width:17%;height:auto;margin:0;
+}
+.dashboard .tileLock svg{width:100%;height:auto;stroke-width:1.25;filter:drop-shadow(0 1px 4px #180d21a6)}
+.dashboard .locked .tileCaption{gap:5cqw;justify-content:center}
+@keyframes proofIn{from{opacity:0;translate:var(--swipe,0px) 25px}to{opacity:1;translate:0 0}}
+@keyframes latentPrint{
+ 0%{transform:scale(1.09) translate(-1.4%,.9%);filter:brightness(.91)}
+ 56%{transform:scale(1.18) translate(2%,-3%);filter:brightness(1.12)}
+ 100%{transform:scale(1.12) translate(-2%,2%);filter:brightness(1.03)}
+}
+@media(hover:hover){
+ .dashboard .episodeTile:not(.locked):hover .tileArt{transform:scale(1.065)}
+ .dashboard .episodeTile.locked:hover .tileArt{transform:scale(1.04)}
+ .dashboard .plateInfo:hover{opacity:1;scale:1.1}
+}
+@media(min-width:861px){
+ .journal-layout.dashboard{
+  --bookSpace:clamp(765px,185dvh - 380px,1100px);
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr) auto;
+  padding-inline:max(4.5vw,calc((100vw - var(--bookSpace))/2));column-gap:4vw;
+ }
+ .dashboard .dashTop{margin:0;gap:22px;justify-content:start;grid-column:1;grid-row:1/3;align-self:center}
+ .dashboard .dashTop h1{font-size:clamp(38px,min(5vw,7.2dvh),58px)}
+ .dashboard .booksBar{align-self:center;grid-column:2}
+ .dashboard .dashFilters{grid-column:2;margin:3px 0 8px}
+ .dashboard .dashScroller,.dashboard .dock{grid-column:1/-1}
+ .dashboard .dashScroller{container-type:size;margin-bottom:15px}
+ .dashboard .tiles{max-width:max(735px,calc(200cqh + 28px));margin-inline:auto}
+}
+@media(max-width:370px){
+ .dashboard .dashTop h1{font-size:30px}
+ .dashboard .dashFilters .music-nav{gap:3px}
+ .dashboard .dashFilters button{font-size:clamp(12px,4vw,14px)}
+ .dashboard .tileKind{font-size:10px}
+}
+.dashboard .plateInfo:active{scale:.88}
+.dashboard .episodeTile:active{scale:.97}
+body.still .dashboard *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.dashboard *{animation:none!important;transition:none!important}}
+.bookStory .sheet-inner>header h2{font-weight:420;letter-spacing:-.05em}
+.storySlice{padding:9px 0 4px}
+.storySlice+.storySlice{margin-top:11px}
+.storySlice h3,.pastBook summary{font:500 14px/1.26 Onest;letter-spacing:-.022em;color:var(--under);margin-bottom:9px}
+.pastBook summary{cursor:pointer;padding:9px 0 14px;border-bottom:1px solid var(--stroke);color:var(--low)}
+.bookStory .sheet-inner p{font:400 18px/1.41 Georgia,serif;text-wrap:pretty}
+.pastBook[open] p{padding:0 0 16px}
+.pastBook[open] p{animation:storyIn .48s var(--ease)}
+@keyframes storyIn{from{opacity:0;translate:0 17px}}
+
+
+.bookHistory{margin-top:20px;border-block:1px solid var(--stroke)}
+.bookHistory summary{display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:470;min-height:54px;letter-spacing:-.03em;cursor:pointer;list-style:none}
+.bookHistory summary::-webkit-details-marker{display:none}
+.bookHistory summary svg{transition:rotate .4s var(--ease)}
+.bookHistory[open] summary svg{rotate:45deg}
+.bookHistory[open]>div{animation:storyIn .48s var(--ease)}
+.bookHistory h3{font-size:15px;letter-spacing:-.018em;color:var(--under);margin:14px 0 8px;line-height:1.28}
+.bookHistory p+h3{margin-top:22px}
+.bookHistory footer{display:block;color:var(--low);font-size:13px;line-height:1.54;padding:19px 0}
+.bookHistory footer a{text-underline-offset:3px}
+.bookStory .sheet-inner .dashActions{margin:8px 0 0;padding:12px 0 6px;flex-shrink:0;background:inherit}
+.bookStory .sheet-inner{display:flex;flex-direction:column;overflow:hidden;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.storyScroll{overflow:auto;overscroll-behavior:contain;position:relative;min-height:0;scrollbar-width:thin}
+.bookStory .sheet-inner>header{flex-shrink:0;margin-bottom:12px}
+@media(max-height:500px){.bookStory .sheet-inner{padding-block:10px;max-height:96dvh}.bookStory .sheet-inner .dashActions{padding-block:2px}.bookStory .sheet-inner h2{font-size:23px}}
+
+
+/* The window moves over a stationary spectrum. Equal and opposite travel
+   keeps the ink registered even across three books or a quick reversal. */
+.dashboard .booksBar{
+ --travel:645ms cubic-bezier(.27,.025,.17,1);
+ --book-size:clamp(14px,3.98vw,16px);
+ position:relative;isolation:isolate
+}
+.dashboard .booksBar button,.dashboard .bookInk>span{
+ display:grid;place-items:center;white-space:nowrap;min-width:0;
+ font:440 var(--book-size)/1.2 Onest,sans-serif;letter-spacing:-.035em
+}
+body[data-paper] .dashboard .booksBar button[aria-pressed]{
+ background:none;color:var(--low);box-shadow:none;min-height:42px
+}
+.dashboard .booksBar button:focus-visible{outline-offset:1px}
+.dashboard .bookMarker{
+ position:absolute;z-index:1;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);
+ overflow:hidden;border-radius:99px;pointer-events:none;
+ transform:translateX(calc(var(--book-index) * 100%));
+ box-shadow:0 1px 5px #0001,0 0 18px -7px color-mix(in srgb,var(--accent) 54%,transparent);
+ transition:transform var(--travel),box-shadow var(--travel)
+}
+.dashboard .bookInk{
+ width:400%;height:100%;color:#101014;background:var(--book-strip);
+ transform:translateX(calc(var(--book-index) * -25%));transition:transform var(--travel)
+}
+.dashboard .bookInk>span:before{content:attr(data-name)}
+.dashboard .bookMarker:after{
+ content:'';position:absolute;inset:0;border-radius:inherit;
+ background:radial-gradient(ellipse at 30% -25%,#ffffff66,transparent 58%);
+ box-shadow:inset 0 1px 0 #fff4
+}
+@media(forced-colors:active){
+ .dashboard .bookMarker{display:none}
+ .dashboard .booksBar button[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px}
+}
+
+/* Глава 9. Свет на воде и шкала приёмника имеют общую ось */
+.seaDial{height:100%;width:100%;display:flex;flex-direction:column;isolation:isolate;position:relative;overflow:hidden;padding:max(15px,env(safe-area-inset-top)) 0 var(--safe);text-align:center;color:#fff4ea}
+.seaDial canvas,.coastNoise{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.coastNoise{z-index:-1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect filter='url(%23n)' width='100%25' height='100%25' opacity='.9'/%3E%3C/svg%3E");opacity:var(--noise);transition:opacity .32s;mix-blend-mode:screen;animation:radioStatic .32s steps(6) infinite}
+@keyframes radioStatic{to{background-position:173px 334px}}
+.seaDial header{display:flex;align-items:center;justify-content:space-between;margin:0 clamp(16px,4vw,48px);font:11px var(--mono);letter-spacing:.078em}
+.seaDial header .ib{background-color:#16182755;color:#fff4ea;border:1px solid #fff3}
+.coastTitle{margin-top:5.4dvh;text-align:center}
+.coastTitle h2{font-size:clamp(34px,min(7.5dvh,13.4vw),72px);letter-spacing:-.061em}
+.coastTitle p{margin-top:9px;color:#edebffbf;font-size:clamp(14px,1.9dvh,19px)}
+.coastBottom{display:flex;flex-direction:column;align-items:center;margin:auto auto 0;width:min(89%,560px);gap:clamp(10px,3.8dvh,40px)}
+.coastMemo{width:100%;max-width:31ch;font-size:clamp(16px,2.1dvh,20px);text-wrap:balance;letter-spacing:-.02em;color:#faf8ff}
+.coastMemo blockquote{margin:0 auto;font:400 clamp(16px,2.45dvh,24px)/1.34 Georgia,serif;animation:coastFind 1s var(--ease)}
+@keyframes coastFind{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
+.coastTuner{width:calc(100% - 24px);height:60px;position:relative;display:grid;align-items:center}
+.coastTuner i{display:block;width:100%;height:18px;background:repeating-linear-gradient(90deg,#ffefe780 0 1px,transparent 1px 2%);border-right:1px solid #ffefe780}
+.coastTuner i:before,.coastTuner b{content:"";position:absolute;left:65%;top:50%;transform:translate(-50%,-50%);width:2px;height:42px;border-radius:10px;background:#ffe5bb;box-shadow:0 0 13px 3px #ffa34e}
+.coastTuner b{left:var(--pos);background:radial-gradient(circle at 50% 30%,white,#ffe4a8 50%,#ffb278);width:21px;height:21px;box-shadow:0 0 20px 4px #ffae5180}
+.seaDial.tuned b{transition:left .31s var(--ease),box-shadow .65s;box-shadow:0 0 38px 9px #ffac48bb}
+.seaDial.tuned .coastNoise{animation:none}
+.coastTuner input{position:absolute;inset:0 -11px;height:100%;width:calc(100% + 22px);margin:0;opacity:0;cursor:ew-resize;touch-action:none}
+.coastTuner:has(:focus-visible){outline:1px solid #fff6;outline-offset:8px}
+.seaDial .coastBottom .pill{color:#130e19;background:#fff0d9;min-width:170px;min-height:46px}
+@media(max-height:710px){.coastTitle{margin-top:2dvh}.coastBottom{gap:1dvh}.coastTuner{height:48px}}
+@media(max-height:490px){.seaDial{padding:9px 0}.coastTitle{position:absolute;top:17%;left:0;right:0;margin:0}.coastTitle h2{font-size:29px}.coastTitle p{font-size:13px;margin-top:3px}.coastBottom{gap:4px}.coastMemo{max-width:85%;font-size:15px}.coastMemo blockquote{font-size:15px}.coastTuner{height:43px}.seaDial .coastBottom .pill{display:none}}
+
+
+/* На низком широком экране фильтры остаются видны рядом с коллекцией */
+@media(max-height:490px) and (orientation:landscape) and (min-width:560px){
+ .journal-layout.dashboard{display:grid;grid-template-columns:clamp(236px,38%,362px) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:12px clamp(14px,3vw,34px);padding:max(9px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(11px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+ .dashboard .dashTop{margin:6px 0;gap:6px;grid-row:1;grid-column:1;justify-content:space-between}
+ .dashboard .dashTop h1{font-size:clamp(24px,3.8vw,33px)}
+ .dashboard .dashTop>span{font-size:10px}
+ .dashboard .booksBar{--book-size:clamp(12px,1.8vw,14px);grid-column:1}
+ body[data-paper] .dashboard .booksBar button[aria-pressed]{min-height:36px}
+ .dashboard .dashFilters{align-self:start;grid-column:1;grid-template-columns:1fr 1fr;margin:0}
+ .dashboard .dashFilters button{font-size:14px;min-height:42px}
+ .dashboard .dock{height:44px;grid-template-columns:1fr 42px 1.3fr}
+ .dashboard .dock button:not(.resume){font-size:13px;padding:0}
+ .dashboard .dock .resume{width:46px;height:46px;border-width:2px}
+ .dashboard .dashScroller{grid-column:2;grid-row:1/5;margin:0;padding:2px 3px}
+ .dashboard .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+}
+
+
+/* Radio. Keep the beam, reflection and feedback on one common scale. */
+.seaDial .coastTuner i::before{left:var(--station)}
+.seaDial .coastTuner i::after{content:"";position:absolute;left:var(--station);width:16.6%;transform:translate(-50%,-50%);top:50%;height:34px;background:linear-gradient(90deg,transparent,#ffd6b744 45% 55%,transparent);transition:opacity .2s}
+.seaDial .coastTuner b{pointer-events:none}
+.seaDial.onSignal .coastTuner b{box-shadow:0 0 24px 6px #ffc068b8}
+.coastTrack{position:absolute;bottom:0;width:100%;height:2px;background:#ffe4b81c;pointer-events:none;overflow:hidden;border-radius:4px}
+.coastTrack::before{content:"";display:block;width:100%;height:100%;transform-origin:left;transform:scaleX(var(--lock));background:#ffe5bb}
+.coastActions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.coastActions:has(>button:not([hidden])){margin-top:-.6dvh}
+.coastActions:not(:has(>button:not([hidden]))){display:none}
+.coastActions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding-inline:14px;border:1px solid #fff4ea44;color:inherit;border-radius:32px;font-size:14px;letter-spacing:-.02em;background:#16182755}
+.coastActions button[hidden]{display:none}
+.coastActions button[aria-pressed=true]{color:#ffe5bb;border-color:#ffe5bb}
+.seaDial .coastBottom{gap:clamp(10px,2.4dvh,26px)}
+.seaDial.tuned .coastTuner{display:none}
+.seaDial.tuned .coastMemo{width:min(95%,32ch)}
+.seaDial.tuned .coastMemo blockquote{text-shadow:0 1px 14px #010219}
+@media(max-height:710px){.seaDial .coastBottom{gap:1.5dvh}}
+@media(max-height:490px){.seaDial .coastBottom{gap:4px}.seaDial .coastActions button{min-height:38px}.seaDial .coastMemo,.seaDial.tuned .coastMemo{width:95%;max-width:95%}}
+@media(max-width:365px){.seaDial .coastActions button{padding-inline:10px;font-size:13px}}
+.still .seaDial .coastNoise,.still .coastMemo blockquote{animation:none}

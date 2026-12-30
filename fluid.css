@@ -1,0 +1,96 @@
+/* Use the journal's exposure observer. Stop film behind a dialog too. */
+.dashboard .plate:not(.exposed) .tileArt .frame,
+.dashboard[data-rest] .tileArt .frame,
+#app:has(+ #dialog[open]) .dashboard .tileArt .frame{
+ animation-play-state:paused
+}
+
+@media (forced-colors:none){
+ /* Follow the actual line of type. This works in the two-row landscape
+    layout too, with the original underline as a fallback. */
+ .dashboard .dashFilters[data-line]{position:relative}
+ .dashboard .dashFilters[data-line] button[aria-pressed=true]{text-decoration:none}
+ .dashboard .dashFilters[data-line]::after{
+  content:"";position:absolute;pointer-events:none;top:0;left:0;
+  width:32px;height:1.75px;border-radius:4px;
+  background:var(--under);transform-origin:0 50%;
+  transform:translate3d(var(--line-x),var(--line-y),0) scaleX(var(--line-k));
+  transition:transform .49s cubic-bezier(.27,.025,.17,1),background-color .42s
+ }
+}
+
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none){
+ /* Keep the scroll-snap anchor stationary, including when a saved episode
+    scrolls into view while the new book is still being laid out. */
+ body:not(.still) .dashboard .plate{animation:none}
+ body:not(.still) .dashboard .plate>button{
+  animation:fluidPrint .55s cubic-bezier(.24,.56,.18,1) min(108ms,calc(21ms * var(--order))) backwards
+ }
+ body:not(.still) .dashboard .dashProgress i{
+  transform-origin:left;
+  animation:fluidMeter .63s cubic-bezier(.27,.025,.17,1)
+ }
+ body:not(.still) .arcade .arcade-note{
+  animation:fluidType .56s .17s cubic-bezier(.2,.7,.18,1) backwards
+ }
+
+ /* Only the light moves across the paper. Keep it below the labels and
+    above the photographs, including the blurred, locked plates. */
+ :is(.dashboard .dashTop h1,.arcade .arcade-heading h1,
+  dialog.sheet[open]>.sheet-inner>header h2,
+  dialog.full[open] :is(.jv-caption,.of-foot,.rain-room>footer,.cold-store>footer,
+  .f16-head,.sc-head,.rl-top,.coastTitle,.rt-intro,.sboard-scene:not(.sboard-arcade) .sboard-copy) h2){
+  position:relative;isolation:isolate;--fluid-sweep:fluidHalo 1s;--fluid-depth:-1
+ }
+ .arcade-tile>.fluidLight{--fluid-depth:-1}
+ .fluidLight,
+ body:not(.still) :is(.dashboard .dashTop h1,.arcade .arcade-heading h1,
+  dialog.sheet[open]>.sheet-inner>header h2,
+  dialog.full[open] :is(.jv-caption,.of-foot,.rain-room>footer,.cold-store>footer,
+  .f16-head,.sc-head,.rl-top,.coastTitle,.rt-intro,.sboard-scene:not(.sboard-arcade) .sboard-copy) h2)::before{
+  content:"";position:absolute;inset:0;opacity:0;pointer-events:none;
+  z-index:var(--fluid-depth,0);
+  background:
+   radial-gradient(ellipse 29% 14% at 62% 48%,#fff5dc,var(--light,var(--horizon)) 26%,transparent),
+   radial-gradient(ellipse 35% 22% at 40% 49%,var(--tone,var(--undertone)),transparent),
+   radial-gradient(ellipse 50% 40% at 50% 49%,var(--deep,var(--mid)) 11%,transparent);
+  animation:var(--fluid-sweep,fluidLight .83s) var(--light-delay,0ms) cubic-bezier(.34,.08,.23,1)
+ }
+ body:not(.still) dialog.full[open] :is(.jv-caption,.of-foot,.rain-room>footer,.cold-store>footer,
+  .f16-head,.sc-head,.rl-top,.coastTitle,.rt-intro,.sboard-scene:not(.sboard-arcade) .sboard-copy) h2{
+  animation:fluidType .61s cubic-bezier(.21,.72,.18,1)
+ }
+ /* Translate only. The segmented controls measure widths during opening. */
+ dialog.sheet[open]:not(.nb-card)>.sheet-inner{
+  animation:fluidSheet .56s cubic-bezier(.24,.61,.18,1)
+ }
+ body:not(.still) dialog.sheet[open]::backdrop{animation-duration:.42s}
+}
+
+@keyframes fluidPrint{
+ from{opacity:.26;translate:var(--swipe,0px) 12px}
+ to{translate:0 0}
+}
+@keyframes fluidMeter{
+ from{opacity:.5;transform:scaleX(.68)}
+ to{opacity:1;transform:scaleX(1)}
+}
+@keyframes fluidType{
+ from{opacity:.25;translate:0 9px}
+ to{opacity:1;translate:0 0}
+}
+@keyframes fluidSheet{
+ from{opacity:0;translate:0 min(6dvh,42px)}
+ 45%{opacity:1}
+ to{opacity:1;translate:0 0}
+}
+@keyframes fluidLight{
+ 0%{opacity:0;transform:translate3d(-18%,30%,0) rotate(-17deg) scale(1.13,.72)}
+ 31%{opacity:.31}
+ 100%{opacity:0;transform:translate3d(22%,-27%,0) rotate(9deg) scale(1.33,1.14)}
+}
+@keyframes fluidHalo{
+ 0%{opacity:0;transform:translateX(-22%) scale(.25,1.8)}
+ 30%{opacity:.22}
+ 100%{opacity:0;transform:translateX(7%) scale(.86,2.1)}
+}

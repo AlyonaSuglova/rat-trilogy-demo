@@ -1,0 +1,74 @@
+/* Same spectrum and travel as the book selector in Observations. */
+:root{--glide-travel:645ms cubic-bezier(.27,.025,.17,1)}
+.glideInk{display:none}
+@media not (forced-colors:active){
+ [data-glide]{
+  --gx0:0px;--gy0:0px;isolation:isolate;
+  --glide-copy:#f4f3fcdf
+ }
+ [data-glide]:not(.lens-stops){position:relative}
+ [data-glide]:is(.prefOptions,.nb-tabs,.nb-formats,.contBar,.volpick){--glide-copy:var(--secondary)}
+ body[data-paper=night] [data-glide]:is(.prefOptions,.nb-tabs,.nb-formats){--glide-copy:#cbcad0}
+ .jv-sheets[data-glide]{--glide-copy:#dccfc6}
+ .m-box-cuts[data-glide]{--glide-copy:var(--text)}
+ [data-glide]::before,[data-glide] .glideInk,.jay-visit .jv-stops[data-glide] button[data-glide-label]::after{
+  position:absolute;inset:0;pointer-events:none;user-select:none;-webkit-user-select:none;
+  clip-path:inset(calc(var(--gy) - var(--gy0)) calc(100% + var(--gx0) - var(--gx) - var(--gw))
+   calc(100% + var(--gy0) - var(--gy) - var(--gh)) calc(var(--gx) - var(--gx0)) round 99px);
+  transition:clip-path var(--glide-travel),opacity .24s;
+ }
+ [data-glide]::before{
+  content:'';z-index:1;
+  background:linear-gradient(#fff4,transparent 48%),var(--glide-strip)
+ }
+ [data-glide-empty]::before,[data-glide-empty] .glideInk,[data-glide-empty] button[data-glide-label]::after{opacity:0}
+ /* The unselected labels live under the colour layer. No cloned controls. */
+ body [data-glide]:not(.nb-tones)>button[aria-pressed]{
+  position:relative;isolation:auto;color:var(--glide-copy)!important;
+  background:transparent!important;box-shadow:none!important;text-shadow:none;
+  transition:border-color .28s,color .32s
+ }
+ body .jv-sheets[data-glide]>button[aria-pressed]{background:#120d09bd!important}
+ .lens-stops[data-glide] button:before{display:none}
+ .jay-visit .jv-stops[data-glide] button[data-glide-label]::after{
+  content:attr(data-glide-label);content:attr(data-glide-label) / '';
+  width:auto;height:auto;background:none
+ }
+ [data-glide] .glideInk,.jay-visit .jv-stops[data-glide] button[data-glide-label]::after{
+  display:flex;align-items:center;justify-content:center;gap:inherit;z-index:2;
+  color:#101014;font:inherit;letter-spacing:inherit;text-shadow:none
+ }
+ .glideInk em{font:inherit}
+ .glideInk [data-label]::before{content:attr(data-label)}
+ [data-glide]>button:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+ /* Preserve the real paper/night swatches inside a moving ring. */
+ .nb-tones[data-glide] button[aria-pressed]::before{outline:none!important}
+ .nb-tones[data-glide]::before{
+  width:36px;height:36px;inset:0 auto auto 0;box-sizing:border-box;
+  background:linear-gradient(115deg,#e3ff70,#ff8eb9,#8bece9);
+  padding:2px;border-radius:50%;clip-path:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  transform:translate(calc(var(--gx) + var(--gw)*.5 - 18px),calc(var(--gy) + var(--gh)*.5 - 18px));
+  transition:transform var(--glide-travel)
+ }
+ /* Binary switches use their native checked state and retain their hit area. */
+ .settings .toggle i,.m-privacy input{position:relative}
+ .settings .toggle i::before,.m-privacy input::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(108deg,var(--accent),#8bece9);
+  opacity:0;transition:opacity .39s ease
+ }
+ .settings .toggle i::after,.m-privacy input::after{
+  position:relative;transition:transform var(--glide-travel),background-color .32s
+ }
+ .settings .toggle[aria-checked=true] i::before,.m-privacy input:checked::before{opacity:1}
+ body[data-paper] .settings .toggle[aria-checked=true] i::after{background:#121216}
+ .ritual[data-kind=vinyl] .rt-vinyl-choices .rt-option{
+  background-image:linear-gradient(110deg,var(--accent),#8bece9);background-repeat:no-repeat;
+  background-size:0% 100%;transition:background-size var(--glide-travel),color .35s,transform .2s
+ }
+ .ritual[data-kind=vinyl] .rt-vinyl-choices .rt-option[aria-pressed=true]{
+  background:linear-gradient(110deg,var(--accent),#8bece9) no-repeat;background-size:100% 100%
+ }
+}

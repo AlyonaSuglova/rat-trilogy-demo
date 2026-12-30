@@ -1,0 +1,54 @@
+/* Mobile reader for the original Ashiya issues. */
+.jay-visit .jv-detail:has(.jv-issue){
+ display:grid;grid-template-rows:minmax(0,1fr) clamp(162px,23cqh,202px);grid-template-columns:minmax(0,1fr);
+ place-items:stretch;gap:8px;padding: max(10px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom));
+ background:radial-gradient(ellipse at 30% 0%,#592e2082,transparent 58%),#100e10f7;
+}
+.jay-visit .jv-object:has(.jv-issue){min-height:0;width:100%;margin:auto;height:100%}
+.jay-visit .jv-issue{display:grid;grid-template-rows:48px minmax(0,1fr) 48px;gap:8px;height:100%;margin:0}
+.jay-visit .jv-issue .jv-archive-head{margin:0;justify-content:start;padding-right:46px;color:#ffefdc;letter-spacing:-.02em}
+.jay-visit .jv-issue .jv-archive-head span{min-width:0;text-align:left;font:400 clamp(18px,5.3cqw,26px)/1.05 "Helvetica Neue",Arial,sans-serif}
+.jay-visit .jv-issue .jv-news{margin:0;width:100%;height:100%;max-height:none;min-height:0;display:flex;background:#141112;grid-area:auto;border-radius:4px}
+.jay-visit .jv-detail:has(.jv-issue) .jv-done{position:absolute;top:max(11px,env(safe-area-inset-top));right:14px;color:#fff4ea;background:#ffffff0b;border:1px solid #fff4}
+.jay-visit .jv-detail:has(.jv-issue) .jv-prompt{width:min(100%,750px);max-width:100%;margin-inline:auto;display:block;text-wrap:pretty;text-align:left;font:400 clamp(17px,4.7cqw,21px)/1.24 var(--jv-ui);letter-spacing:-.02em;overflow:auto;overscroll-behavior:contain;padding:12px 0 6px;border-top:1px solid #fff3;color:#fff9f3;touch-action:pan-y;user-select:text}
+.jay-visit .jv-detail:has(.jv-issue) .jv-prompt span{display:block;color:#ffcc8f;font-size:clamp(15px,4.4cqw,19px);margin-bottom:7px;letter-spacing:.01em}
+.jay-visit .jv-issue .jv-zoom{justify-content:flex-end;gap:4px}
+.jay-visit .jv-issue .jv-zoom:before{content:'Коснитесь текста для перевода';color:#ded5d2;font-size:clamp(13px,3.7cqw,16px);text-align:left;line-height:1.15;letter-spacing:-.01em;max-width:13em;margin-right:auto}
+.jay-visit .jv-issue .jv-zoom button:nth-child(2){font:400 16px var(--jv-ui);font-variant-numeric:tabular-nums;min-width:48px}
+.jay-visit .jv-issue .jv-print-sheet button{padding:0;min-width:0;min-height:0;touch-action:none}
+.jay-visit .jv-issue .jv-print-sheet button:is(:focus-visible,.jv-translated){box-shadow:inset 0 0 0 1.4px #d66619c4;background:#ffbc4961;mix-blend-mode:multiply}
+.jay-visit .jv-issue .jv-print-sheet button[data-column]{border:0}
+.jay-visit .jv-issue .jv-print-sheet button.jv-translated[data-column]{box-shadow:inset 0 0 0 2px #e77228}
+.jay-visit .jv-detail:has(.jv-archive:not(.jv-issue)) .jv-prompt{font-size:17px}
+@media (max-height:650px){.jay-visit .jv-issue{gap:4px}.jay-visit .jv-detail:has(.jv-issue){gap:4px;padding-bottom:max(8px,env(safe-area-inset-bottom))}}
+
+
+.jay-visit .jv-detail:has(.jv-poster){
+ display:grid;place-items:stretch;grid-template-rows:minmax(0,1fr) clamp(142px,22cqh,195px);grid-template-columns:100%;
+ gap:9px;padding:max(8px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:linear-gradient(148deg,#291b20fb,#0f0d10f5 60%)
+}
+.jay-visit .jv-object:has(.jv-poster){width:100%;height:100%;min-height:0;margin:auto;max-width:620px}
+.jay-visit .jv-poster{display:grid;grid-template-rows:auto minmax(0,1fr) 44px;gap:8px;height:100%}
+.jay-visit .jv-detail:has(.jv-poster) .jv-done{position:absolute;top:max(9px,env(safe-area-inset-top));right:12px;width:44px;height:44px;background:#fff2;color:white}
+.jay-visit .jv-poster .jv-archive-head{margin:0;padding-right:51px;gap:3px;min-height:48px}
+.jay-visit .jv-poster .jv-archive-head span{min-width:0;flex:1;letter-spacing:-.03em;font:400 clamp(16px,4.55cqw,20px)/1.07 "Helvetica Neue",Arial,sans-serif}
+.jay-visit .jv-poster .jv-archive-head small{display:block;color:#ffddbecc;font:400 12px/1.18 var(--jv-ui);letter-spacing:0;margin-top:3px}
+.jay-visit .jv-poster .jv-news{margin:0;width:100%;height:100%;min-height:0;max-height:none;grid-area:auto}
+.jay-visit .jv-poster .jv-zoom{justify-content:space-between;gap:1px}
+.jay-visit .jv-poster .jv-zoom>button:nth-child(3){font:400 15px var(--jv-ui);border:0;background:none;font-variant-numeric:tabular-nums}
+.jay-visit .jv-poster .jv-zoom>button:nth-child(2){font:400 22px var(--jv-ui);min-width:44px;border:1px solid #fff3;background:#fff1}
+.jay-visit .jv-lines{display:flex;align-items:center;margin-right:auto}
+.jay-visit .jv-lines span{font-size:clamp(12px,3.55cqw,15px);font-variant-numeric:tabular-nums;padding-inline:5px}
+.jay-visit .jv-detail:has(.jv-poster) .jv-prompt{width:min(100%,620px);max-width:100%;overflow:auto;touch-action:pan-y;user-select:text;overscroll-behavior:contain;display:block;margin-inline:auto;border-top:1px solid #fff3;text-align:left;text-wrap:pretty;letter-spacing:-.02em;padding:11px 2px 6px;font:400 clamp(17px,4.8cqw,21px)/1.24 var(--jv-ui)}
+.jay-visit .jv-detail:has(.jv-poster) .jv-prompt span{display:block;color:#ffd9a8;font-size:16px;line-height:1.28;margin-bottom:6px;overflow-wrap:anywhere;letter-spacing:0}
+.jay-visit .jv-poster .jv-print-sheet button.jv-translated{mix-blend-mode:normal;box-shadow:inset 0 0 0 1.5px #ffe599,0 0 12px #f4ba3044;background:#ffe99922}
+@media(max-width:355px){.jay-visit .jv-lines span{max-width:53px;padding-inline:1px;text-align:center}}
+
+.jay-visit .jv-lines[hidden]{display:none}.jay-visit .jv-poster .jv-zoom:has(.jv-lines[hidden]){justify-content:center}
+/* A 44px icon target must not stretch individual regions of a printed scan.
+   The previous/next controls remain full size, also for very small signatures. */
+.jay-visit .jv-archive .jv-print-sheet button[data-jp]{
+  min-width:0!important;min-height:0!important;max-width:none;max-height:none;padding:0;line-height:1;
+}
+.jay-visit .jv-detail:has(.jv-poster) .jv-prompt{scrollbar-color:#debd9b #ffffff17;scrollbar-width:thin}
+.jay-visit .jv-detail:has(.jv-poster) .jv-prompt[data-scrollable]{mask-image:linear-gradient(black calc(100% - 25px),transparent)}

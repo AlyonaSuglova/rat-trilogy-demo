@@ -1,0 +1,116 @@
+/* One paginated column. Constrain line length in em and keep the turn
+   overlay's width integral. Both pages must share the same column stride. */
+@media (min-width:720px) and (min-height:500px) {
+  #app .readerWrap {
+    --measure:min(calc(100vw - 120px),calc(var(--bodySize)*35),730px);
+    --rail:clamp(54px,7.8dvh,76px);
+    grid-template-columns:minmax(0,1fr);
+  }
+  #app .readerWrap>.readScroll {
+    --textWidth:var(--measure);
+    margin-block:clamp(16px,3.8dvh,46px) clamp(6px,1.4dvh,16px);
+  }
+  #app .readerWrap .rTop {
+    width:var(--measure);
+    padding-block:max(8px,env(safe-area-inset-top),min(2dvh,28px)) clamp(4px,1dvh,12px);
+    gap:4px;
+  }
+  #app .readerWrap .rTop .rIcon {width:44px}
+  #app .readerWrap .rTop :is(.rBack,.rMarks) svg {width:21px;height:21px}
+  #app .readerWrap .rTop .rSettings {font-size:17px}
+  #app .readerWrap .rBook {font-size:clamp(17px,1.4vw,20px);letter-spacing:-.014em}
+  #app .readerWrap .rIntro {gap:20px;padding-block:2px clamp(16px,2.7dvh,30px)}
+  #app .readerWrap .rIntro h1 {font-size:clamp(27px,min(4.5dvh,4.7vw),40px);line-height:1.09}
+  #app .readerWrap .rIntro small {font-size:14px}
+  #app .readerWrap .rIntro i {min-width:18px}
+  #app .readerWrap .prose>p {margin-bottom:.65em}
+  #app .readerWrap .cueSlot .cueButton {font-size:18px}
+  #app .readerWrap .unlockPrompt em {font-size:15px}
+
+  /* The pivot coincides with the end of the rail at x=50/390, y=78/88.
+     Allow for the lever's rotated tip as well as the bottom safe area. */
+  #app .readerWrap .rBottom {
+    width:calc(var(--measure)*1.0774);max-width:none;
+    height:calc(var(--rail) + 43px + max(18px,env(safe-area-inset-bottom)));
+    font:500 12px/1.26 var(--display);
+  }
+  #app .readerWrap .rails path {vector-effect:non-scaling-stroke;stroke-width:1.45}
+  #app .readerWrap .rProgress {width:74%;height:calc(var(--rail) - 13px);letter-spacing:.025em}
+  #app .readerWrap .readNumbers {font-variant-numeric:tabular-nums}
+  #app .readerWrap .flips {height:64px}
+  #app .readerWrap .flipper {height:64px}
+  #app .readerWrap .flips .bat {
+    width:clamp(117px,48%,142px);height:22px;top:9px;
+    font:500 12px/16px var(--display);letter-spacing:.025em;
+    transition:background .22s,color .22s;
+  }
+  #app .readerWrap .left .bat {left:calc(30.525% - 11px);transform-origin:11px 50%}
+  #app .readerWrap .right .bat {right:calc(30.525% - 11px);transform-origin:calc(100% - 11px) 50%}
+  #app .readerWrap .bat:before {top:4px}
+  #app .readerWrap .left .bat:before {left:4px}
+  #app .readerWrap .right .bat:before {right:4px}
+  #app .readerWrap .tapcopy:has(.audio-switch) {top:8px}
+  #app .readerWrap .audio-switch {width:48px;min-height:48px}
+
+  /* Chapter plates stay full bleed. The rules, name and footer share a
+     measure; the heading is fitted in folio.js after this box is laid out. */
+  #app .frontispiece {
+    padding-inline:max(5.5vw,calc(50vw - 640px),env(safe-area-inset-left),env(safe-area-inset-right));
+    padding-block:max(1dvh,env(safe-area-inset-top)) max(2.4dvh,env(safe-area-inset-bottom));
+  }
+  #app .frontTop {min-height:clamp(52px,8.5dvh,88px);font-size:clamp(17px,1.45vw,22px)}
+  #app .frontMain {
+    width:min(100%,1080px);width:round(down,min(100%,1080px),1px);
+    justify-self:center;margin-block:min(3dvh,36px);
+  }
+  #app .frontMeta {display:grid;grid-template-columns:1fr auto 1fr;min-height:clamp(41px,5.8dvh,68px);font-size:clamp(13px,1.08vw,17px)}
+  #app .frontMeta span:last-child {justify-self:end}
+  #app .frontMeta span[lang=ja] {font-size:clamp(15px,1.3vw,20px)}
+  #app .frontFoot .frontPrev {width:48px;min-height:48px}
+  #app .frontFoot .beginChapter {min-height:48px;font-size:clamp(25px,2.3vw,34px);letter-spacing:-.03em}
+  #app .frontispiece.named .front-number {font-size:min(54cqw,39cqh)}
+  #app .frontispiece.named .front-heading {line-height:1.08}
+  #app .frontispiece.named .front-section {font-size:min(6.7cqw,5.5cqh)}
+  #app .frontispiece.plain .front-number {font-size:min(76cqw,78cqh)}
+  #app .frontispiece.plain .front-section {font-size:min(10cqw,7.5cqh)}
+
+  /* Dialogs stay within the visual viewport, even with large reader text. */
+  body[data-paper] #dialog.sheet.settings .sheet-inner {
+    width:min(560px,calc(100vw - 64px));max-width:none;
+    max-height:calc(100dvh - max(36px,env(safe-area-inset-bottom) + env(safe-area-inset-top)));
+    padding:clamp(16px,3dvh,30px) 30px;
+  }
+  #dialog.settings .sheet-inner>header {margin-bottom:clamp(10px,2dvh,20px)}
+  #dialog.settings .sample {background:var(--well);padding:17px 19px;margin-bottom:10px}
+  #dialog.settings :is(.prefRow,.toggle) {min-height:clamp(52px,7.6dvh,64px);font-size:16px}
+  #dialog.settings .prefOptions {font-size:14px}
+  #dialog.settings .prefOptions button {min-height:36px;padding-inline:14px}
+  #dialog.settings .prefHelp {font-size:14px;text-wrap:pretty}
+  #tools {width:236px}
+  #tools button {height:46px}
+  #dialog.nb-pop:not(.nb-compact) {width:min(460px,65vw);padding:24px}
+  #dialog.nb-pop:not(.nb-compact) .nb-source {font-size:13px;letter-spacing:.035em}
+  #dialog.nb-pop:not(.nb-compact) blockquote {font-size:18px}
+  #dialog.nb-pop:not(.nb-compact) textarea {min-height:min(14dvh,138px);font-size:17px}
+  #dialog.nb-pop .nb-pop-actions button {min-height:44px;font-size:15px}
+}
+@media (min-width:720px) and (orientation:portrait) {
+  #app .frontispiece.named .front-number {font-size:min(57cqw,45cqh)}
+}
+@media (min-width:720px) and (min-height:500px) and (max-height:719px) {
+  #app .readerWrap .rTop {padding-block:env(safe-area-inset-top) 2px}
+  #app .readerWrap>.readScroll {margin-block:14px 5px}
+  #app .readerWrap .rIntro {padding-bottom:12px}
+  #app .readerWrap .rBottom {height:calc(var(--rail) + 43px + max(9px,env(safe-area-inset-bottom)))}
+  #app .readerWrap .flips .bat {width:115px}
+  #dialog.settings .sheet-inner>header {margin-bottom:5px}
+  #dialog.settings .sample {margin-bottom:4px;padding-block:10px}
+  #dialog.settings :is(.prefRow,.toggle) {min-height:46px;padding-block:3px}
+  #dialog.settings .prefHelp {margin-top:8px}
+}
+@media (min-width:720px) and (min-height:500px) and (hover:hover) {
+  #app .readerWrap .flipper:hover .bat,
+  #app .readerWrap .audio-switch:hover,
+  #app .frontispiece .frontPrev:hover {background:var(--hair)}
+  #app .frontispiece .beginChapter:hover svg {translate:4px 0}
+}

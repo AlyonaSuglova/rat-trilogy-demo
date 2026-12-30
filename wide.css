@@ -1,0 +1,72 @@
+/* A tablet held upright has room for a horizontal book cover, not a narrow desktop column. */
+@media (min-width:600px) and (min-height:556px) {
+  #app .volumes {--edge:max(5.5vw, (100vw - 1500px)/2); padding-inline:var(--edge); padding-block:max(2.4dvh,env(safe-area-inset-top)) max(2.8dvh,env(safe-area-inset-bottom))}
+  #app .volumes .mast, #app .volumes .bookGrid{max-width:none}
+  #app .volumes .heroCopy h1, #app .contents .displayName{letter-spacing:-.012em}
+  #app .volumes .heroCopy h1 {font-size:min(6.7vw,10dvh,110px)}
+  #app .volumes .heroCopy{margin:clamp(16px,5dvh,68px) 0 0}
+  #app .volumes .heroCopy p{margin:2dvh 0 1.5dvh;font-size:clamp(17px,1.58vw,24px)}
+  #app .volumes .authorYears{max-width:min(23vw,300px);min-height:clamp(34px,4.6dvh,46px)}
+  #app .volumes .files{height:min(71dvh,765px,61vw);width:min(97%,64dvh,624px);margin-top:2dvh}
+  #app .volumes .planet{left:calc(50% - min(15vw,260px));top:62%;width:min(24.5vw,36dvh,440px);translate:-50% -50%}
+  #app .volumes .bookGrid{grid-template-columns:52% 48%}
+  #app .volumes .fileTabs{align-self:center;min-height:42px}
+  #app .volumes .fileDot{min-height:42px}
+  #app .volumes .dock{width:min(100%,480px)}
+  #app .contents{padding:max(2dvh,env(safe-area-inset-top)) max(5.5vw,(100vw - 1440px)/2) max(2.4dvh,env(safe-area-inset-bottom));grid-template-columns:44% minmax(0,1fr);column-gap:8%}
+  #app .contName{gap:clamp(10px,2.1dvh,28px);grid-template-rows:auto auto minmax(0,1fr) auto}
+  #app .contName .displayName{font-size:min(var(--cap,15.2cqw),12.8cqh)}
+  #app .storyLinks button,#app .contFoot .mainbtn{letter-spacing:0}
+  #app .contBar h2{font-size:clamp(28px,min(3.2vw,5dvh),50px);letter-spacing:-.012em}
+  #app .contBar{min-height:52px;padding-bottom:8px}
+  #app .contFoot{padding:1dvh 0 0}
+  #app .contents .chapterScroll:not(.simple){--axis:.365}
+  #app .contents .chapterScroll:not(.simple) .chapterEntry {min-height:clamp(86px,19.5cqh,180px)}
+  #app .chapterScroll:not(.simple) .chapterEntry:not(.unnumbered) .chapterFigure {font-size:min(28cqw,16cqh,150px)}
+  #app .chapterDeck{gap:1.35dvh}
+  #app .chapterDeck p{font-size:min(4.5cqw,2.62dvh,27px);line-height:1.19;letter-spacing:-.008em}
+  #app .chapterDeck span{font-size:min(3.8cqw,2.15dvh,17px)}
+  #app .chapterScroll:not(.simple) .chapterMins{font-size:clamp(14px,3.8cqw,21px)}
+  #app .contents .chapterDetails strong {font-size:clamp(16px,4.2cqw,22px);line-height:1.18}
+  #app .contents .chapterScroll.simple .chapterEntry {min-height:clamp(68px,9dvh,92px)}
+  #app .contents .chapterScroll.simple .chapterEntry:not(.unnumbered) .chapterFigure{font-size:inherit}
+}
+@media(min-width:600px) and (orientation:portrait) {
+  #app .volumes {padding-inline:7vw}
+  #app .volumes .bookGrid{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) min(53dvh,78vw,790px);align-items:end}
+  #app .volumes .heroCopy{margin:clamp(12px,4dvh,68px) 0 0}
+  #app .volumes .heroCopy h1{font-size:min(8.35vw,6.6dvh,95px)}
+  #app .volumes .authorYears{min-height:38px;max-width:85%}
+  #app .volumes .planet{width:min(30vw,24dvh);left:75%;top:23%}
+  #app .volumes .files{height:100%;margin:0;justify-self:center;width:min(78vw,54dvh,680px);grid-template-rows:minmax(0,1fr) clamp(56px,6.7dvh,86px)}
+  #app .contents{grid-template-columns:100%;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:'nav' 'copy' 'pages' 'foot';padding-inline:6vw}
+  #app .contents .contName{display:grid;grid-template-columns:53% 43%;grid-template-rows:auto minmax(0,1fr) auto;column-gap:4%;row-gap:1.5dvh;container-type:inline-size;padding:0;margin:3dvh 0}
+  #app .contents .contName .displayName{font-size:min(6.45cqw,5.25dvh);grid-column:1;grid-row:2}
+  #app .contents .contLabel{display:flex;font-size:clamp(11px,1.55vw,16px);grid-column:1;grid-row:1}
+  #app .contents .storyLinks{grid-column:1;grid-row:3;gap:2.7vw;margin:0}
+  #app .contents .storyLinks button{font-size:clamp(15px,2.1vw,21px);line-height:1.24}
+  #app .contents .aboutPlate.contPrint{height:auto;min-height:100%;grid-row:1/-1;grid-column:2;margin:0;border-radius:18px}
+  #app .contents .plateLabel{font-size:clamp(13px,1.85vw,21px);bottom:14px}
+  #app .contents .plateInfo{width:24px;bottom:14px}
+  #app .contPages{padding:0}
+  #app .contBar{border-top:none;margin:0}
+  #app .contBar h2{font-size:clamp(25px,3.5vw,40px)}
+  #app .contents .chapterScroll:not(.simple){--axis:.30}
+  #app .openingStrip{padding:0}
+  #app .chapterDeck{display:flex}
+  #app .chapterDeck span{font-size:clamp(12px,1.6vw,16px)}
+  #app .chapterDeck p{max-width:100%;font-size:min(2.65vw,2.28dvh,27px)}
+  #app .contFoot .mainbtn{min-height:clamp(48px,5.8dvh,68px);font-size:clamp(17px,2.5vw,22px)}
+}
+@media (min-width:600px) and (max-width:940px) and (orientation:landscape) and (min-height:556px) {
+  #app .contents,#app .volumes {padding-inline:4vw}
+  #app .contents{column-gap:5%;grid-template-columns:44% 51%}
+  #app .volumes .heroCopy h1{font-size:6.35vw}
+  #app .volumes .planet{left:32%}
+  #app .contents .chapterScroll:not(.simple){--axis:.405}
+}
+@media (hover:hover) {
+  .fileDot:hover i{box-shadow:0 0 10px var(--horizon)}
+  .fileDeck .volumeFile:hover .fileBody,.fileDeck .volumeFile:hover .fileTab{border-color:var(--large)}
+  .fileDeck .volumeFile .fileBody,.fileDeck .volumeFile .fileTab{transition:border-color .26s ease}
+}

@@ -1,0 +1,197 @@
+/* One display family. Book text and note contents keep their reading metrics. */
+:root{--type-display:"Helvetica Neue",Helvetica,Arial,sans-serif;--flow:cubic-bezier(.30,.02,.17,1)}
+#app :is(.heroCopy h1,.fileShort,.fileName,.contName .displayName,.contBar h2,.dashboard .dashTop h1,
+ .stats-cover h1,.awardShelf h2,.awardInfo h1,.arcade-heading h1,.readerWrap .rIntro h1,.front-section,.front-heading),
+body[data-paper] #dialog.sheet .sheet-inner>header h2,
+body[data-paper] dialog :is(.music-head h1,.m-queue-title h2,.coastTitle h2,.rt-intro .rt-title,.chapterScene h2){
+ font-family:var(--type-display);font-weight:700;text-transform:uppercase;letter-spacing:-.016em;font-kerning:normal
+}
+#app .heroCopy h1{font-size:clamp(48px,6.6vw,112px);letter-spacing:-.021em;line-height:.96}
+#app .fileDeck .fileHead .fileShort{font-size:3.47cqw;letter-spacing:0;line-height:1.15}
+#app .volumeFile .fileInside .fileName{font-size:min(7.85cqw,8cqh);line-height:1.08;letter-spacing:-.016em;text-wrap:balance}
+#app .fileDeck [data-volume="0"] .fileName{font-size:min(6.65cqw,7.9cqh)}
+#app .fileDeck [data-volume="3"] .fileName{font-size:min(7.75cqw,8cqh)}
+#app .contName .displayName{font-size:min(var(--cap,15.2cqw),16cqh);line-height:.98;letter-spacing:-.022em}
+#app .contName .displayName>span{margin-left:-.03em}
+#app .contName[data-issue="0"]{--cap:13.05cqw}
+#app .contName[data-issue="3"]{--cap:14.85cqw}
+#app .contBar h2{font-size:clamp(19px,5.1vw,30px);letter-spacing:.012em}
+#app .front-section{font-size:min(11.9cqw,9cqh);letter-spacing:.018em}
+#app .named .front-section,#app .special .front-section{font-size:min(8.7cqw,6.7cqh)}
+#app .front-heading{letter-spacing:-.014em;line-height:1.02}
+#app .readerWrap .rIntro h1{font-size:clamp(21px,6.65vw,34px);line-height:1.07;min-width:0;text-wrap:balance;overflow-wrap:anywhere}
+#app .dashboard .dashTop h1,#app .stats-cover h1,#app .arcade-heading h1{font-size:clamp(22px,7.85vw,51px);line-height:1.05}
+#app .awardInfo h1{font-size:clamp(23px,min(7.4vw,4.2dvh),44px)}
+body[data-paper] #dialog.sheet .sheet-inner>header h2{font-size:clamp(18px,5.1vw,25px);text-wrap:balance;line-height:1.12;min-width:0}
+body[data-paper] dialog .music-head h1{font-size:clamp(15px,4.35vw,22px);line-height:1.1;letter-spacing:.009em}
+body[data-paper] dialog .m-queue-title h2{font-size:clamp(15px,4.45vw,22px)}
+body[data-paper] dialog :is(.rt-intro .rt-title,.chapterScene h2){font-size:clamp(18px,min(5.42vw,3.54dvh),30px);line-height:1.08;text-wrap:balance}
+body[data-paper] dialog .coastTitle h2{font-size:clamp(30px,min(7.2dvh,11.3vw),63px)}
+@media(max-width:799px) and (orientation:portrait),(max-width:520px){
+ #app .heroCopy h1{font-size:min(9.4vw,5.4dvh)}
+ #app .contName .displayName{font-size:min(var(--cap,15.2cqw),7.65dvh)}
+}
+
+/* Clear screen inks on paper, light emitted from the same colour in the dark. */
+body[data-v="0"]:not([data-paper=night]){--under:#4838de}
+body[data-v="1"]:not([data-paper=night]){--under:#c22364}
+body[data-v="2"]:not([data-paper=night]){--under:#006e7e}
+body[data-v="3"]:not([data-paper=night]){--under:#b93813}
+body[data-v="0"] #app:is(.view-library,.view-chapters,.view-stats),body[data-v="0"] .bookStory{--accent:#8beaff}
+.volumes .fileBody:before{inset:-28%;background:
+ radial-gradient(ellipse 32% 53% at 82% 72%,color-mix(in srgb,var(--tone) 39%,transparent),transparent),
+ radial-gradient(ellipse 37% 45% at 64% 93%,color-mix(in srgb,var(--glow) 33%,transparent),transparent);
+ transform:translate3d(-9%,0,0);transition:transform .85s var(--flow),opacity .7s ease;opacity:.72}
+.volumes .volumeFile[data-level=front] .fileBody:before{transform:none;opacity:1}
+.volumes .fileBody{background:var(--folder)}
+.volumes .fileBody .fileFact:before{display:none}
+.volumes .fileName{color:var(--fileText)}
+#app .fileHead{justify-content:space-between}
+#app .volumeFile .fileHead b{letter-spacing:-.01em}
+body[data-v="0"]{--spectrum:#1567df}
+body[data-v="1"]{--spectrum:#a527ac}
+body[data-v="2"]{--spectrum:#004cc7}
+body[data-v="3"]{--spectrum:#ce2253}
+body[data-paper=night]{--spectrum:#fff}
+#app .contents .chapterFigure{--beam:var(--glow,var(--mid))}
+#app .chapterScroll:not(.simple) .chapterOrbit b{text-shadow:0 0 .11em color-mix(in srgb,var(--beam) 16%,transparent),0 0 .32em color-mix(in srgb,var(--beam) 22%,transparent)}
+#app .chapterScroll:not(.simple) .chapterOrbit{transform:translateZ(var(--depth,0px)) rotateX(var(--tilt,0deg))}
+#app .chapterScroll:not(.simple) .chapterLayer{color:color-mix(in srgb,var(--under) 69%,var(--surface))}
+#app .chapterFigure .chapterRibbon{background:linear-gradient(var(--under),var(--spectrum))}
+#app .contFoot .mainbtn{position:relative;overflow:hidden;isolation:isolate}
+#app .contFoot .mainbtn::before{content:'';position:absolute;inset:-80% -25%;z-index:-1;
+ background:radial-gradient(ellipse closest-side at 60% 41%,#ffffff66,transparent),radial-gradient(ellipse 31% 49% at 22% 55%,color-mix(in srgb,var(--mid) 22%,transparent),transparent)}
+@keyframes lightOnKey{to{transform:translate3d(-18%,8%,0) rotate(7deg)}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still) #app .contFoot .mainbtn:before{animation:lightOnKey 5.3s ease-in-out infinite alternate}
+}
+@media(prefers-reduced-motion:reduce){.volumes .fileBody:before{transition:none}}
+
+.volumes .planet>div{overflow:hidden}
+.volumes .planet .page-glint{
+ display:block;position:absolute;inset:-26%;pointer-events:none;
+ background:radial-gradient(ellipse 52% 12% at 50% 52%,#fff 0%,#ffffffa6 27%,transparent 93%),
+  radial-gradient(ellipse 41% 30% at 52% 64%,var(--flare),transparent),
+  radial-gradient(ellipse 38% 30% at 45% 36%,var(--spill),transparent)
+}
+#app .volumes .fileTabs{
+ display:grid;grid-template-columns:repeat(4,44px);justify-content:center;position:relative;align-items:center;
+ --dot:#14132980
+}
+#app .fileTabs .fileDot,#app .fileTabs .fileDot[aria-pressed=true]{width:44px;height:100%}
+#app .fileTabs .fileDot i{width:18px;border-radius:4px;height:3px;background:var(--dot);transition:opacity .32s ease}
+#app .fileTabs .fileDot[aria-pressed=true] i{opacity:0}
+#app .volumes .fileTabs:after{
+ content:'';position:absolute;left:calc(50% - 88px + 4px);top:calc(50% - 3px);width:36px;height:6px;border-radius:20px;
+ transform:translateX(calc(var(--index,0)*44px));pointer-events:none;
+ background:linear-gradient(100deg,#4832da,#1267ef 22%,#aa28c5 26%,#d12159 48%,#155de9 52%,#008376 73%,#ec355b 77%,#d0460e);
+ background-size:400% 100%;background-position:calc(var(--index,0)*100%/3) 50%;
+ transition:transform .68s var(--flow),background-position .68s var(--flow)
+}
+@media(prefers-reduced-motion:reduce){
+ #app .volumes .fileTabs:after,#app .fileTabs .fileDot i{transition:none}
+}
+body.still #app .volumes .fileTabs:after,body.still #app .fileTabs .fileDot i,body.still .volumes .fileBody:before{transition:none}
+
+
+/* Every printed book title carries one continuous wash. Separate palettes on
+   paper and in light keep the fine type and the two-line masthead legible. */
+#app .contName .volumeTitle{padding:.10em .04em .105em 0;margin-block:-.10em -.105em;letter-spacing:-.03em}
+#app .stat-tomes [data-title-ink]{display:block;font-weight:550}
+#app .rBook [data-title-ink]{font-weight:550}
+#app .frontTop [data-title-ink]{font-weight:500;filter:drop-shadow(0 1px 5px #090323a6)}
+[data-title-ink="0"]{
+ --lit-a:#acf7ff;--lit-b:#b1c7ff;--lit-c:#d9adff;
+ --ink-a:#006eb5;--ink-b:#4154ed;--ink-c:#7834d8
+}
+[data-title-ink="1"]{
+ --lit-a:#ffd3c0;--lit-b:#ffafd9;--lit-c:#dcabff;
+ --ink-a:#c33c32;--ink-b:#cb1763;--ink-c:#9828bc
+}
+[data-title-ink="2"]{
+ --lit-a:#a3ffd8;--lit-b:#96edff;--lit-c:#acaeff;
+ --ink-a:#007661;--ink-b:#00739b;--ink-c:#3e48df
+}
+[data-title-ink="3"]{
+ --lit-a:#ffe1a3;--lit-b:#ffaf9b;--lit-c:#ffabd3;
+ --ink-a:#bd4608;--ink-b:#ce282c;--ink-c:#c71570
+}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ @media not (forced-colors:active){
+  [data-title-ink]{
+   --water:var(--ink-a);--deep:var(--ink-b);--violet:var(--ink-c);
+   background-image:linear-gradient(116deg,var(--water),var(--deep) 14%,var(--violet) 28%,var(--deep) 41%,var(--water) 54%,var(--deep) 67%,var(--violet) 79%,var(--deep) 90%,var(--water));
+   background-position:0 40%;background-size:218% 146%;background-clip:text;-webkit-background-clip:text;
+   -webkit-text-fill-color:transparent
+  }
+  body[data-paper=night] [data-title-ink],.frontTop [data-title-ink]{
+   --water:var(--lit-a);--deep:var(--lit-b);--violet:var(--lit-c)
+  }
+  #app .heroCopy h1[data-title-ink]{
+   --water:color-mix(in srgb,var(--horizon) 34%,#060827);
+   --deep:color-mix(in srgb,var(--mid) 68%,#180a4c);
+   --violet:color-mix(in srgb,var(--undertone) 48%,#1d0a47);
+   padding-block:.09em;margin-block:-.09em
+  }
+  body[data-paper=night] #app .heroCopy h1[data-title-ink]{
+   --water:color-mix(in srgb,var(--horizon) 72%,white);--deep:#fff;
+   --violet:color-mix(in srgb,var(--undertone) 56%,white)
+  }
+  body[data-paper=mist] [data-title-ink]:not(.frontTop *){
+   --water:color-mix(in srgb,var(--ink-a) 85%,black);
+   --deep:color-mix(in srgb,var(--ink-b) 85%,black);
+   --violet:color-mix(in srgb,var(--ink-c) 85%,black)
+  }
+  @media(prefers-reduced-motion:no-preference){
+   body:not(.still) :is(.heroCopy h1,.volumeTitle,.fileShort,.fileName,.frontTop span,.bookStory h2,.bookStory h3,.stat-tomes span)[data-title-ink]{
+    animation:volumeInk 5.2s cubic-bezier(.42,0,.58,1) infinite alternate
+   }
+   body:not(.still) :is(.fileEcho,.volumeFile:not([data-level=front])) .fileName[data-title-ink],
+   body:not(.still) .volumeFile[data-level=front] .fileShort[data-title-ink]{animation-play-state:paused}
+  }
+ }
+}
+@keyframes volumeInk{from{background-position:0 10%}to{background-position:100% 90%}}
+
+
+/* The foreground stays readable while the coloured light moves behind the photograph. */
+.frontispiece .folioLight{
+ position:absolute;display:block;pointer-events:none;aspect-ratio:1;
+ top:var(--cy);left:var(--cx);width:calc(min(99cqw,82cqh) * var(--sun));
+ translate:-50% -50%;overflow:hidden;border-radius:50%;filter:saturate(1.34);
+ mask-image:radial-gradient(closest-side,#000 0% 61%,#000e 74%,#0009 88%,transparent);
+ -webkit-mask-image:radial-gradient(closest-side,#000 0% 61%,#000e 74%,#0009 88%,transparent);
+}
+.frontispiece .folioLight b{
+ position:absolute;display:block;inset:-83% -38%;
+ background:
+ radial-gradient(ellipse 42% 12% at 32% 26%,var(--dusk),transparent),
+ radial-gradient(ellipse 49% 8% at 60% 41%,var(--core),transparent),
+ radial-gradient(ellipse 37% 14% at 37% 51%,var(--flare),transparent),
+ radial-gradient(ellipse 46% 8% at 60% 66%,var(--air),transparent),
+ radial-gradient(ellipse 32% 9% at 23% 78%,var(--core),transparent),
+ linear-gradient(173deg,var(--black) 5%,var(--wash) 14%,var(--air) 23%,var(--dusk) 30%,var(--edge) 37%,#fff5ee 41%,var(--flare) 47%,var(--dusk) 58%,var(--wash) 64%,var(--edge) 73%,var(--flare) 80%,var(--black) 94%)
+}
+.frontispiece .folioLight:after{
+ content:'';position:absolute;inset:0;border-radius:50%;
+ background:radial-gradient(closest-side,transparent 58%,#fff5 83%,var(--edge) 97%)
+}
+.frontispiece .impression .folioShade{
+ position:absolute;inset:0;pointer-events:none;z-index:4;
+ background:linear-gradient(var(--black),transparent 25%,#0603394d 46%,#09082866 59%,transparent 72%,var(--black))
+}
+
+
+body[data-paper=night] #app.view-chapters{
+ --ink:#fafaff;--copy:#fafaff;--secondary:#c7c7d7;
+ --under:color-mix(in srgb,var(--accent) 72%,white)
+}
+body[data-paper=night] #app .chapterFigure{--digit:color-mix(in srgb,var(--beam) 38%,white)}
+body[data-paper=night] #app .chapterScroll:not(.simple) .chapterLayer{
+ color:color-mix(in srgb,var(--digit) 48%,var(--mid))
+}
+body[data-paper=night] #app .volumes{--stars:#fff;--fileText:#fdfcff;--fileMuted:#dfdeea}
+body[data-paper=night] #app .volumes .fileNote{color:var(--fileMuted)}
+body[data-paper=night] #app .dock button:not(.resume):not(.sel){color:#b6b5c3}
+body[data-paper=night] #app :is(.dashTop h1,.arcade-heading h1,.stats-cover h1){color:#fbfbff}
+

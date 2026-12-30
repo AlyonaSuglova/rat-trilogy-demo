@@ -1,0 +1,158 @@
+/* Immersive views only. Keep the phone's controls and all camera aspect ratios. */
+@media (min-width:720px) and (min-height:560px) {
+  #dialog.full {
+    --wide-inset:clamp(28px,4.2vw,72px);
+    --wide-body:clamp(16px,1.35vw,19px);
+    --wide-title:clamp(28px,min(3.1vw,4.6dvh),44px);
+  }
+  #dialog.full :is(.rt-title,.sc-head h2,.jv-caption h2,.pb-mark,.of-foot h2,.rain-room footer h2,.twins-room footer h2,.wd-intro h2,.sh-foot h2,.dd-foot h2,.sboard-copy h2,.duet-card h2) {
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-weight:700;letter-spacing:normal;line-height:1.07;
+    text-wrap:balance;
+  }
+  #dialog.full :is(.pb-game,.duet,.jay-visit,.of-scene,.rain-room,.ritual,.fl16,.wd-box,.twins-room,.jay-scan,.pc-desk,.sboard-scene,.dd-foot,.sh-foot) :is(p,button) {
+    letter-spacing:normal;
+  }
+  #dialog.full :is(.jv-head,.jv-foot,.of-head,.rain-room header,.twins-room header) {
+    left:var(--wide-inset);right:var(--wide-inset);
+  }
+  #dialog.full :is(.jv-head,.of-head,.rain-room header,.twins-room header,.duet-bar) {
+    top:max(env(safe-area-inset-top),clamp(14px,2.4dvh,34px));
+  }
+  #dialog.full :is(.actionModal,.seaDial) .moment-top {
+    margin-inline:var(--wide-inset);
+  }
+  #dialog.full .moment-top span {font-size:15px;letter-spacing:normal}
+  #dialog.full :is(.jv-head,.rain-room header,.of-head,.twins-room header,.actionModal,.fl16,.jay-scan,.duet,.pb-game,.wd-box) :is(button,input):focus-visible {
+    outline:2px solid currentColor;outline-offset:3px;
+  }
+  #dialog.full :is(.rain-room,.of-scene) .lens-stops {
+    top:max(env(safe-area-inset-top),clamp(14px,2.4dvh,34px));
+    max-width:55vw;
+  }
+  #dialog.full :is(.rain-room,.of-scene) .lens-stops button {
+    height:44px;min-height:44px;font-size:clamp(14px,1.2vw,16px);
+    line-height:1.16;padding-inline:clamp(14px,1.5vw,25px);
+  }
+  #dialog.full :is(.rain-room footer,.of-foot,.twins-room footer) p {
+    font-size:clamp(16px,2.1dvh,19px);line-height:1.34;text-wrap:pretty;
+  }
+  #dialog.full :is(.rain-room footer,.of-foot,.twins-room footer) button {
+    font-size:16px;min-height:48px;
+  }
+  #dialog.full :is(.jv-hint,.jv-replay) {font-size:clamp(15px,1.3vw,18px);line-height:1.35;letter-spacing:normal}
+  #dialog.full .jv-stops button {font-size:clamp(14px,1.45vw,18px);padding-inline:6px;min-height:46px}
+  #dialog.full .rt-title {font-size:var(--wide-title)}
+  #dialog.full .rt-description {font-size:var(--wide-body);text-wrap:balance}
+  #dialog.full .ritual input.rt-balance:focus-visible {
+    outline:1px solid color-mix(in srgb,var(--accent) 45%,transparent);
+    outline-offset:3px;border-radius:32px;
+  }
+  #dialog.full .ritual .rt-pointing input.rt-balance:focus-visible {outline:none}
+  #dialog.full .ritual .rt-option {font-size:15px}
+  #dialog.full .ritual .rt-primary {font-size:17px}
+  #dialog.full .sc-head h2 {font-size:var(--wide-title)}
+  #dialog.full .sc-status {font-size:var(--wide-body);width:min(100%,360px);line-height:1.4}
+  #dialog.full .sc-privacy {font-size:14px;letter-spacing:normal}
+  #dialog.full .sc-panel {width:min(95%,390px)}
+  #dialog.full .sc-ticket {width:min(72cqw,52cqh,380px)}
+  #dialog.full .jay-scan .sc-camera,#dialog.full .jay-scan .sc-upload {
+    font-size:17px;min-height:52px;
+  }
+  #dialog.full .pb-game .pb-hint {font-size:clamp(14px,1.25vw,17px);line-height:1.4;height:auto}
+  #dialog.full .pb-game .pb-launch {min-height:56px;font-size:19px}
+  #dialog.full .pb-game .pb-launch kbd {font-size:14px}
+  #dialog.full .pb-game .pb-flips button {min-height:66px}
+  #dialog.full .pb-game :is(.pb-record,.pb-round) {letter-spacing:normal}
+  #dialog.full .duet .duet-card p {font-size:17px;line-height:1.4}
+  #dialog.full .duet .duet-card button {font-size:17px;min-height:50px}
+  #dialog.full .wd-box {max-width:none;padding-inline:var(--wide-inset)}
+  #dialog.full .wd-box :is(.wd-stage,.wd-commands) {width:min(100%,620px);justify-self:center}
+  #dialog.full .wd-status {font-size:14px}
+  #dialog.full .pc-help {font-size:16px}
+  #dialog.full .seaDial .coastTitle p {font-size:16px}
+  #dialog.full .f16-panel :is(button,.f16-copy p) {letter-spacing:normal}
+  #dialog.full .f16-panel button {font-size:16px}
+}
+
+/* Match the receipt, turntable, alarm and flashlight to the two-part puzzle layout.
+   The centre of the object stays fixed during a change of controls or instructions. */
+@media (min-width:860px) and (min-height:560px) and (min-aspect-ratio:11/10) {
+  #dialog.full .ritual .rt-frame {
+    --art:min(45cqw,94cqh,630px);
+    display:grid;
+    grid-template-columns:var(--art) minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr);
+    justify-items:center;align-content:center;
+    width:min(90cqw,1210px);height:100%;
+    padding:0;gap:0 5cqw;
+  }
+  #dialog.full .ritual .rt-scene {grid-area:1 / 1 / -1 / 2;align-self:center;justify-self:center}
+  #dialog.full .ritual .rt-controls {
+    grid-area:3/2;align-self:start;justify-self:center;
+    width:min(100%,390px);min-height:0;
+  }
+  #dialog.full .ritual .rt-intro {
+    grid-area:2/2;width:100%;align-self:end;margin-bottom:clamp(18px,4cqh,36px);
+    position:relative;gap:clamp(13px,2.1cqh,20px);
+  }
+  #dialog.full .ritual .rt-title {font-size:clamp(32px,3.55cqw,54px);max-width:16ch}
+  #dialog.full .ritual .rt-description {min-height:0;width:min(100%,34ch)}
+  #dialog.full .ritual[data-kind=vinyl] .rt-controls {gap:18px}
+  #dialog.full .ritual[data-kind=vinyl] .rt-vinyl-choices {white-space:normal;flex-wrap:wrap}
+  #dialog.full .ritual[data-kind=vinyl] .rt-scene::before {
+    display:block;opacity:.1;inset:-14%;
+  }
+  #dialog.full .ritual[data-kind=sleep] .rt-scene {position:relative;isolation:isolate}
+  #dialog.full .ritual[data-kind=sleep] .rt-art {
+    width:min(89cqw,1050px);height:min(113cqh,960px);top:50%;
+  }
+  #dialog.full .ritual[data-kind=sleep] .rt-clock {font-size:clamp(80px,min(11.9cqw,18cqh),150px)}
+  #dialog.full .ritual[data-sleep=lamp] .rt-orb {--diameter:min(22cqw,32cqh,228px)}
+  #dialog.full .actionModal footer {padding-bottom:max(env(safe-area-inset-bottom),24px)}
+  #dialog.full .jay-scan .sc-layout {
+    position:relative;grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr);
+    width:min(100%,1400px);margin-inline:auto;
+    padding:3dvh var(--wide-inset);column-gap:5vw;
+  }
+  #dialog.full .jay-scan .sc-stage {grid-area:1/1/-1/2}
+  #dialog.full .jay-scan .sc-head {position:static;grid-area:2/2;margin-bottom:clamp(15px,2.2dvh,26px)}
+  #dialog.full .jay-scan .sc-close {position:fixed;top:max(env(safe-area-inset-top),2.4dvh);left:var(--wide-inset);transform:none}
+  #dialog.full .jay-scan .sc-head h2 {font-size:clamp(32px,3.55vw,54px);padding:0}
+  #dialog.full .jay-scan .sc-panel {grid-area:3/2;align-self:start}
+  #dialog.full .jay-scan .sc-status {margin-bottom:clamp(22px,4dvh,36px)}
+  #dialog.full .jay-scan .sc-privacy {margin-top:12px}
+  #dialog.full .jay-scan .sc-actions {gap:14px}
+  #dialog.full .pb-game :is(.pb-status,.pb-controls) {width:min(calc(100% - 32px),304px)}
+  #dialog.full .pb-game .pb-mark {font-size:clamp(30px,min(3.9vw,6dvh),58px)}
+  #dialog.full .pb-game .pb-controls {gap:20px}
+  #dialog.full .pb-game .pb-score {font-size:clamp(34px,4.2vw,56px)}
+  #dialog.full .pb-game .pb-flips button {max-height:100px}
+  #dialog.full :is(.twins-room footer h2,.rain-room footer h2,.of-foot h2,.wd-intro h2,.sh-foot h2,.dd-foot h2,.sboard-copy h2,.duet-card h2) {
+    font-size:var(--wide-title);
+  }
+  #dialog.full .rain-room:not(.playing) footer {
+    left:var(--wide-inset);right:auto;align-items:flex-start;text-align:left;
+    max-width:min(36vw,460px);bottom:max(4.5dvh,env(safe-area-inset-bottom));
+  }
+  #dialog.full .rain-room:not(.playing) footer button {margin-inline:0}
+  #dialog.full .rain-room:not(.playing) .rain-shade {
+    background:linear-gradient(23deg,#09070ad6,transparent 44%),var(--stage-fade);
+  }
+  #dialog.full .of-scene[data-step="0"] .of-foot {
+    left:var(--wide-inset);right:auto;max-width:min(36vw,460px);
+    align-items:flex-start;text-align:left;gap:8px;
+  }
+}
+@media (min-width:720px) and (min-height:800px) and (max-aspect-ratio:1/1) {
+  #dialog.full .jay-visit .jv-foot {
+    flex-direction:column;align-items:center;text-align:center;gap:18px;
+    bottom:max(3dvh,env(safe-area-inset-bottom));
+  }
+  #dialog.full .jay-visit .jv-caption {justify-items:center;gap:9px}
+  #dialog.full .jay-visit .jv-stops {width:min(100%,570px)}
+  #dialog.full .jay-visit .jv-stops button {font-size:16px;min-height:48px}
+  #dialog.full .pb-game .pb-hint {font-size:16px}
+  #dialog.full .sc-ticket {width:min(72cqw,52cqh,385px)}
+}

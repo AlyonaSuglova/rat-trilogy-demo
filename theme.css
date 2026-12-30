@@ -1,0 +1,38 @@
+
+/* Один набор поверхностей для всех обычных экранов и диалогов */
+:root{--surface:#121216;--copy:#efeff6;--low:#a7a5b1;--well:#ffffff12;--stroke:#ffffff22}
+body:is([data-paper=paper],[data-paper=mist]){color-scheme:light;--surface:var(--leaf);--copy:var(--ink);--low:var(--secondary);--stroke:var(--hair);--well:#0707120a;--muted:var(--secondary);--line:var(--hair);--under:#4838de}
+body[data-paper=mist]{--under:#533d8f}
+body[data-v="1"]:not([data-paper=night]){--under:#8f2352}
+body[data-v="2"]:not([data-paper=night]){--under:#00615b}
+#app :is(.dashboard,.stats-layout),dialog.sheet{color:var(--copy)}
+body:not([data-paper=night]) :is(.dashboard,.stats-layout){background:radial-gradient(ellipse at 99% -18%,color-mix(in srgb,var(--mid) 22%,transparent),transparent 52%),var(--leaf)}
+body:not([data-paper=night]) :is(.dashTop>span,.epType,.stats-cover .counter,.stats-cover strong,.stats-cover p svg){color:var(--under)}
+body:not([data-paper=night]) .stats-cover p,body:not([data-paper=night]) .counter>span{color:var(--secondary)}
+body:not([data-paper=night]) .stat-tomes{border:1px solid var(--hair)}
+:where(body:not([data-paper=night])) :is(#app,.sheet) .ib{background:var(--well);border-color:var(--stroke);color:var(--ink)}
+body:not([data-paper=night]) :is(.booksBar,.sheet .prefOptions){background:var(--well);box-shadow:0 0 0 1px var(--stroke)}
+body:not([data-paper=night]) :is(.booksBar,.dashFilters,.prefOptions) button{color:var(--secondary)}
+body:not([data-paper=night]) :is(.booksBar,.prefOptions) [aria-pressed=true]{color:var(--ink);background:var(--leaf);box-shadow:0 2px 6px #0001}
+body:not([data-paper=night]) .dashFilters button[aria-pressed=true]{color:var(--ink);text-decoration-color:var(--under)}
+.episodeTile{color:#fff}
+body:not([data-paper=night]) .sheet .sheet-inner{background:var(--surface);color:var(--copy);border-color:var(--stroke);box-shadow:0 1px 55px #12101d20}
+body:not([data-paper=night]) .sheet::backdrop{background:#27213642}
+.sheet :is(.prefRow,.toggle){border-color:var(--stroke)}
+.sheet-inner .prefHelp{color:var(--low)}
+body:not([data-paper=night]) .sample{background:var(--well)}
+body:not([data-paper=night]) .toggle[aria-checked=false] i{background:#98989f}
+body:not([data-paper=night]) .toggle[aria-checked=true] i{background:var(--under)}
+body:not([data-paper=night]) .toggle[aria-checked=true] i:after{background:white}
+body:not([data-paper=night]) .dock{background:color-mix(in srgb,var(--leaf) 92%,transparent);backdrop-filter:blur(20px);border-color:var(--stroke);box-shadow:0 3px 25px #0e0e2414}
+body:not([data-paper=night]) .dock button:not(.resume){color:#6e6c73}
+body:not([data-paper=night]) .dock button.sel{color:var(--ink);text-decoration-color:var(--under)}
+body:not([data-paper=night]) .dock button.resume{border-color:var(--leaf)}
+body[data-paper=night] .stat-tomes{background:#1b1b20;color:var(--copy)}
+body[data-paper=night] .stat-tomes :is(p,small){color:var(--secondary)}
+body[data-paper=night] .stat-tomes .logentry{border-color:var(--stroke)}
+body[data-paper=night] .stat-tomes .mainbtn{color:#171717;background:var(--accent)}
+body:not([data-paper=night]) .sheet .textlink{color:var(--under)}
+body:not([data-paper=night]) .sheet .pill{color:var(--ink)}
+@media(max-width:360px){.sheet.settings .sheet-inner{padding-inline:13px}.prefOptions button{font-size:12px;padding:0 7px}.prefRow,.toggle{font-size:14px}.dashboard .dashFilters{justify-content:space-between;gap:6px}.dashFilters button{font-size:13px}}
+

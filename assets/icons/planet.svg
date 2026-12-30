@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+<radialGradient id="space" fx=".64" fy=".69" r=".67">
+<stop stop-color="#6350ee"/><stop offset=".46" stop-color="#37318c"/><stop offset=".76" stop-color="#18142e"/><stop offset="1" stop-color="#080810"/>
+</radialGradient>
+<radialGradient id="aura" cx=".35" cy=".29" r=".48">
+<stop stop-color="#95ebff" stop-opacity=".36"/><stop offset="1" stop-color="#95ebff" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="pearl" cx=".31" cy=".23" r=".81">
+<stop stop-color="white"/><stop offset=".18" stop-color="#f6fcff"/><stop offset=".39" stop-color="#b7fcff"/><stop offset=".56" stop-color="#82eaff"/><stop offset=".655" stop-color="#69dbff"/><stop offset=".81" stop-color="#6493ff"/><stop offset=".95" stop-color="#5746e5"/><stop offset="1" stop-color="#8774ff"/>
+</radialGradient>
+</defs>
+
+<g transform="translate(512,512) scale(1)">
+<ellipse transform="rotate(-25)" rx="408" ry="111" stroke="#857bcc" stroke-width="4" fill="none"/>
+<circle r="309" fill="url(#pearl)"/>
+<g transform="rotate(-25)">
+<path d="M-408 0a408 111 0 0 0 816 0" fill="none" stroke="#857bcc" stroke-width="4"/>
+<circle cx="233" cy="91" r="10" fill="#ffffec"/>
+</g></g></svg>

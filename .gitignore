@@ -1,0 +1,17 @@
+*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/manifest.webmanifest
+!/*.js
+!/*.css
+!/assets/
+!/assets/**
+!/vendor/
+!/vendor/LICENSE-*.txt
+**/texts.js
+**/*.fb2
+**/*.epub
+**/.DS_Store
+**/.env*

@@ -1,0 +1,47 @@
+/* Exported quote settings use the same contrast as the current theme. */
+body[data-paper] .nb-card .nb-settings { background:var(--leaf); color:var(--ink) }
+body[data-paper] dialog.nb-card::backdrop{background:rgba(6,6,9,.64);backdrop-filter:none}
+body[data-paper] dialog.nb-card[open]{animation:none;align-items:end}
+body[data-paper] dialog.nb-card .sheet-inner{
+  display:grid;grid-template-areas:'hd' 'sample' 'count' 'actions';grid-template-rows:auto minmax(0,1fr) auto auto;
+  grid-template-columns:1fr;gap:0;align-items:center;width:min(100%,520px);height:100dvh;max-height:none;overflow:visible;
+  background:transparent;padding:0;box-shadow:none;border:0;border-radius:0;color:white;pointer-events:none;
+}
+.nb-card .sheet-inner>*{pointer-events:auto}
+.nb-card .sheet-inner>header{grid-area:hd;justify-content:end;margin:max(10px,env(safe-area-inset-top)) 14px 0}
+.nb-card .sheet-inner>header h2{position:absolute;clip-path:inset(100%)}
+body[data-paper] dialog.nb-card header .ib{background:#2222289c;border:1px solid #ffffff50;color:white}
+.nb-card .nb-preview{grid-area:sample;margin:0;padding:0 19px;width:100%;height:100%;min-height:0;pointer-events:none;animation:marginIn .35s var(--ease)}
+body[data-paper] dialog.nb-card .nb-preview canvas{
+  max-height:100%;width:auto;height:auto;max-width:100%;border-radius:16px;box-shadow:0 12px 55px #0002;object-fit:contain;pointer-events:auto;
+}
+.nb-card .nb-pages{grid-area:count;margin:0 auto 10px}
+.nb-card .nb-settings{grid-area:actions;border-radius:26px 26px 0 0;padding:18px 20px max(20px,env(safe-area-inset-bottom));display:grid;gap:14px;animation:notePanel .38s var(--ease)}
+.nb-card .nb-settings .nb-options {margin:0;gap:12px}
+body[data-paper] dialog.nb-card .nb-formats{background:var(--spot);border-radius:24px;font-size:14px}
+body[data-paper] dialog.nb-card .nb-formats button{height:36px;border-radius:21px;color:var(--secondary)}
+body[data-paper] dialog.nb-card .nb-formats button[aria-pressed=true]{color:var(--ink);background:var(--leaf);box-shadow:0 1px 4px #0001}
+body[data-paper] dialog.nb-card .nb-tones button::before{width:24px;height:24px;border-color:var(--hair)}
+body[data-paper] dialog.nb-card .nb-tones button[aria-pressed=true]::before{outline-color:var(--under)}
+.nb-transmit{display:flex;align-items:center;gap:8px}
+body[data-paper] dialog.nb-card .nb-transmit button{flex:1;display:flex;justify-content:center;align-items:center;min-height:48px;white-space:nowrap;font:480 14px Onest;letter-spacing:-.02em;color:var(--ink);background:var(--spot);border-radius:28px;padding:0;gap:7px}
+body[data-paper] dialog.nb-card .nb-transmit .nb-export{color:#131315;background:var(--accent)}
+.nb-transmit svg{width:16px}
+@keyframes notePanel{from{transform:translateY(50%);opacity:0}}
+@keyframes marginIn{from{opacity:0;scale:.96}}
+@media(max-height:520px) and (min-width:552px){
+ body[data-paper] dialog.nb-card .sheet-inner{grid-template-areas:'sample hd' 'sample actions' 'count actions';width:min(97%,820px);grid-template-columns:1fr minmax(295px,39%);padding:10px}
+ .nb-card .nb-settings{align-self:center;border-radius:20px;margin-top:-30px;padding:14px}
+ .nb-card .nb-settings .nb-options{gap:4px}
+ .nb-card .nb-settings .nb-formats{min-width:100%}
+}
+@media(max-width:365px){.nb-card .nb-settings{padding-inline:13px}.nb-card .nb-settings .nb-options{gap:5px}}
+body.still dialog.nb-pop,body.still .nb-card :is(.nb-preview,.nb-settings){animation:none}
+
+
+.nb-settings>.nb-options{grid-area:auto;min-width:0}
+.nb-settings{grid-template-columns:100%;min-width:0}
+.nb-settings>.nb-transmit{grid-area:auto;min-width:0}
+body[data-paper] dialog.nb-card .nb-settings :is(.nb-send,.nb-export){grid-area:auto}
+@media(min-width:552px) and (max-height:520px){.nb-card .nb-settings .nb-options {flex-wrap:wrap}}
+
