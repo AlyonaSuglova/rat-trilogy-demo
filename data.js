@@ -71,7 +71,7 @@ BOOKS.forEach((b,v)=>{
    const p=readingAnchor(v,source);
    return {v,p,source,kind,title,summary,cta,i,c:chapterFor(v,p),id:`${v}-${source}`};
  });
- b.chapters.forEach((c,j)=>{c.events=b.events.filter(e=>e.c===j);c.short=guideMode?'Эпизод '+(j+1):c.num?(v===2?`Ч. ${c.group} · гл. ${c.num}`:`Глава ${c.num}`):c.title});
+ b.chapters.forEach((c,j)=>{c.events=b.events.filter(e=>e.c===j);c.short=guideMode?'Глава '+c.num:c.num?(v===2?`Ч. ${c.group} · гл. ${c.num}`:`Глава ${c.num}`):c.title});
 });
 const quantity=(n,one,two,many)=>n+' '+(n%100>=11&&n%100<=14?many:n%10===1?one:n%10>=2&&n%10<=4?two:many);
 

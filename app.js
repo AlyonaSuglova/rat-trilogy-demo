@@ -20,7 +20,8 @@ S.readingLayout=5;
 while(S.mark.length<BOOKS.length)S.mark.push(null);while(S.seen.length<BOOKS.length)S.seen.push([]);
 for(const bucket of [S.events,S.played]){const n=bucket.indexOf('1-420');if(n!==-1)bucket.splice(n,1)}
 if(TRIAL)S.events=BOOKS.flatMap(b=>b.events.map(e=>e.id));
-const state={name:'library',v:0,c:0,i:0}, getVol=()=>BOOKS[state.v];
+if(S.mark[0]&&!BOOKS[0].chapters[S.mark[0].c])S.mark[0]=null;
+const state={printed:true,name:'library',v:0,c:0,i:0}, getVol=()=>BOOKS[state.v];
 let disposeView,disposeDialog,tipTimer,closeAction,readerFlush,restoring=false;
 const reduced=()=>S.reduced||matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Reading and completing a scene are monotone, even across preview tabs.
@@ -44,7 +45,7 @@ function syncEpisodes(){
 }
 function persist(){try{mergeUnlocks();syncEpisodes();localStorage.setItem(keyName,JSON.stringify(S))}catch{tip('В этом окне изменения сохранятся до перезагрузки')}}
 function tip(msg){const out=$('#tip');out.textContent=msg;out.classList.add('on');clearTimeout(tipTimer);tipTimer=setTimeout(()=>out.classList.remove('on'),2200)}
-function appearance(v=state.v){
+function appearance(v=state.name==='library'?Number($('.volumeFile[data-level=front]')?.dataset.volume||0):state.v){
  // Direct visits should paint immediately in the right colour. Interpolate only
  // once an actual volume has been shown and the user is changing it.
  if(document.body.hasAttribute('data-v')&&!reduced())document.body.classList.add('changingVolume');
@@ -69,7 +70,7 @@ function topbar(prefix,actions=''){
 }
 function commonActions(){return (state.name==='library'&&musicAvailable()?musicButton():'')+btn('marks','bookmark','Закладки и заметки')+btn('settings','prefs','Настройки чтения')}
 const backTo=(cmd,title)=>act(cmd,ico('back')+`<span>${title}</span>`,'backlink');
-const subNav=(tab)=>`<nav class="dock" aria-label="Основная навигация">${act('library','книга',tab==='library'?'sel':'','','aria-current="'+(tab==='library'?'page':'false')+'"')}${act('resume',ico('arrow',28),'resume',S.mark[state.v]?'Продолжить чтение':'Начать чтение')}${act('journal','наблюдения',tab==='journal'?'sel':'','','aria-current="'+(tab==='journal'?'page':'false')+'"')}</nav>`;
+const subNav=(tab)=>`<nav class="dock" aria-label="Основная навигация">${act('library','тома',tab==='library'?'sel':'','','aria-current="'+(tab==='library'?'page':'false')+'"')}${act('resume',ico('arrow',28),'resume',S.mark[state.v]?'Продолжить чтение':'Начать чтение')}${act('journal','наблюдения',tab==='journal'?'sel':'','','aria-current="'+(tab==='journal'?'page':'false')+'"')}</nav>`;
 // Keep navigation synchronous. Only the displayed layers move, never the
 // measuring boxes of chapter rows, the text columns or their tap targets.
 const openingEase='cubic-bezier(.26,.04,.16,1)';
@@ -163,6 +164,8 @@ function openView(name,from,origin,spread){
  else raise('.dock',22,100)
 }
 function go(name,v=state.v,c=0,p=null,i=0,mode='push'){
+ if(v!==0||!Number.isInteger(c)||!BOOKS[0].chapters[c]){tip('Этот раздел не входит в демо');return}
+ if(name==='read'&&p!==null&&chapterFor(0,p)!==c)p=null;
  // All reading routes use the same boundary, including history, pins and resume.
  let stopped;
  if(name==='read'||name==='front'){
@@ -177,15 +180,15 @@ function go(name,v=state.v,c=0,p=null,i=0,mode='push'){
  settleSpread();
  const spread=!stopped&&!modal.open&&v===state.v?takeSpread(from,name,c):null;
  if(name==='chapters'&&mode!=='pop')c=['front','read'].includes(from)&&v===state.v?state.c:(S.mark[v]?.c??0);
- const origin=from==='chapters'&&name==='front'&&v===state.v&&!modal.open?chapterOrigin(c):null;
+ const origin=from==='chapters'&&name==='front'&&v===state.v&&!modal.open?chapterOrigin(demoNumbers[c]-1):null;
  if(mode==='push'&&from==='chapters'&&name==='front'&&state.v===v){
-   history.replaceState({...state,c},'','#chapters/'+(v+1)+'/'+(c+1)+'//0')
+   history.replaceState({...state,c},'','#chapters/'+(v+1)+'/'+demoNumbers[c]+'//0')
  }
  if(name!=='journal'||state.name!=='journal'){journal.previous=null;journal.filter=0}
  restoring=mode==='pop';
  dismiss();toolsBar.hidden=true;disposeView?.();disposeView=null;readerFlush=null;
  Object.assign(state,{name,v,c,p,i});persist();appearance();
- const hash=name==='games'?'#games':'#'+[name,v+1,c+1,p??'',i].join('/');
+ const hash=name==='games'?'#games':'#'+[name,v+1,printNumber(name,c),p??'',i].join('/');
  if(mode==='push'&&hash===location.hash)mode='replace';
  if(mode!=='pop')history[mode+'State']({...state},'',hash);
  else if(history.state?.name!==name)history.replaceState({...state},'',hash);
@@ -201,7 +204,11 @@ function go(name,v=state.v,c=0,p=null,i=0,mode='push'){
  document.title=(TRIAL?'Тест · ':'')+({library:'Трилогия Крысы',journal:'Наблюдения',games:'Игры',stats:'Моё чтение',chapters:getVol().title,front:getVol().chapters[c]?.short,read:getVol().chapters[c]?.short})[name]+' · Харуки Мураками';
 }
 function fromURL(){
- const [name,b,j,t,k]=location.hash.slice(1).split('/'),v=+b-1,c=+j-1;
+ const [name,b,j,t,k]=location.hash.slice(1).split('/'),v=+b-1;
+ const reading=['read','front','chapters'].includes(name);
+ const prior=history.state;
+ const old=reading&&prior&&!prior.printed&&prior.name===name&&prior.v===v&&prior.c===+j-1;
+ const c=reading&&!old?demoNumbers.indexOf(+j):+j-1;
  if(name==='games'){
    const source=history.state?.name==='games'?history.state.v:v;
    go('games',BOOKS[source]?source:0,0,null,0,'pop');
@@ -210,7 +217,7 @@ function fromURL(){
  if(['library','chapters','journal','read','front','stats'].includes(name)&&BOOKS[v]?.chapters[c]&&BOOKS[v].events[+k||0]){
  const saved=history.state,anchor=saved?.name==='read'&&saved.v===v&&saved.c===c?saved.position:null;
  const explicit=t!==''&&Number.isInteger(+t)&&+t>=0?+t:null;
- go(name,v,c,name==='read'?(anchor?.p??explicit??(S.mark[v]?.c===c?S.mark[v].p:null)):null,+k||0,'pop')
+ go(name,v,c,name==='read'?(anchor?.p??explicit??(S.mark[v]?.c===c?S.mark[v].p:null)):null,+k||0,old?'replace':'pop')
  }else go('library',0,0,null,0,'replace');
 }
 function startApp(){
@@ -225,7 +232,7 @@ function startApp(){
  window.addEventListener('popstate',()=>{
   if(modal.open){
     const position=readerFlush?.current(),{name,v,c,p,i}=state;
-    history.pushState({...state,position,fromJournal:name==='games'&&!!history.state?.gamesReturn},'',name==='games'?'#games':'#'+[name,v+1,c+1,p??'',i].join('/'));
+    history.pushState({...state,position,fromJournal:name==='games'&&!!history.state?.gamesReturn},'',name==='games'?'#games':'#'+[name,v+1,printNumber(name,c),p??'',i].join('/'));
     ($('dialog.visit-music[open]')||modal).dispatchEvent(new Event('cancel',{cancelable:true}));return;
   }
   fromURL()
@@ -287,38 +294,208 @@ function tideMotion(){
  },passive);
  return ()=>{move.abort();observer.disconnect();cancelAnimationFrame(f)}
 }
+// Display-only titles. A cover selection must never select a volume in the reader.
+const coversOnly=[BOOKS[0].title,'Пинбол-1973','Охота на овец','Дэнс, дэнс, дэнс'];
 function library(){
- const b=BOOKS[0], done=S.seen[0].length, started=S.mark[0], ch=b.chapters[started?.c||0];
- const book=act('volume:0',`<span class="fileTab"></span><span class="fileBody">
-   <span class="fileHead"><b>01</b><span lang="ja">風の歌を聴け</span></span>
-   <span class="fileName" data-title-ink="0">Слушай песню ветра</span>
-   <span class="coverArt">${impression(0,0,true)}<i lang="ja">風</i></span>
-   <span class="guideProgress"><span>${done?'Пройдено '+done+' из '+b.pages:'Открыть эпизоды'}</span>${ico('arrow',24)}</span>
-   ${progress(0)}</span>`,'volumeFile','Открыть эпизоды · '+b.title,'data-level="front" data-volume="0" aria-current="true" style="--tone:#88ebff;--shade:#4838de;--glow:#7068ff"');
- root.innerHTML=`<div class="library-wrap volumes">
-   ${sky()}${topbar('<span class="logotype" lang="ja">村上 春樹</span>',commonActions())}
-   <section class="bookGrid">
-    <div class="heroCopy"><h1 data-title-ink="series">Трилогия<br>Крысы</h1>
-     <p>Путеводитель по книге<br>Харуки Мураками</p>
-     ${act('stats',`${done?'Пройдено '+done+' из '+b.pages:'Демо · 6 эпизодов'} ${ico('chart',15)}`,'authorYears','Моё чтение')}</div>
-    <div class="files"><div class="fileDeck">${book}</div></div>
-   </section>${subNav('library')}</div>`;
- const release=plateTouch($('.coverArt'),$('.volumeFile')),end=tideMotion();
- disposeView=()=>{release();end()}
+ const numbers=[['18','дней одного<br>лета 1970'],['1973','Осень<br>в Токио'],['1978','На север<br>Японии'],['1983','Снова<br>в Саппоро']];
+ const done=S.seen[0].length,mark=S.mark[0],ch=BOOKS[0].chapters[mark?.c||0];
+ const book=(title,v)=>{
+  const status=v
+   ? '<span class="meter" aria-hidden="true"></span><span class="fileNote">Недоступно в демо'+ico('lock',16)+'</span>'
+   : progress(0)+'<span class="fileNote"><span>'+esc(ch.short)+'</span><span>'+done+' / '+BOOKS[0].pages+'</span><b>'+percent(0)+'%</b></span>';
+  return act(v?'pick:'+v:'volume:0',`<span class="fileTab"></span><span class="fileBody">
+   <span class="fileHead"><b>${ID(v+1)}</b><span class="fileShort" data-title-ink="${v}">${esc(title)}</span>
+    <span class="fileJP" lang="ja">${jp[v]}</span>${v?ico('lock',16):''}</span>
+   <span class="fileInside"><span class="fileName" data-title-ink="${v}">${esc(title)}</span>
+    <span class="fileFact"><span class="countNum${v?' yearFact':''}">${numbers[v][0]}</span><span>${numbers[v][1]}</span><i lang="ja" aria-hidden="true">${['風','球','羊','踊'][v]}</i></span>
+    ${status}</span></span>`,'volumeFile',title,`data-volume="${v}" style="--tone:${v===0?'#88ebff':tones[v]};--shade:${['#4838de','#c22364','#006e7e','#b93813'][v]};--glow:${['#7068ff','#ba41ff','#288bff','#ff578d'][v]}"`)
+ };
+ root.innerHTML=`<div class="library-wrap volumes">${sky()}
+ ${topbar('<span class="logotype" lang="ja">村上 春樹</span>',commonActions())}
+ <section class="bookGrid">
+ <div class="heroCopy"><h1 data-title-ink="series">Трилогия<br>Крысы</h1><p>Харуки Мураками</p>
+ ${act('stats',`${done?'Пройдено '+done+' из 6':'1979 — 1982'} ${ico('chart',15)}`,'authorYears','Моё чтение')}</div>
+ <div class="files">
+ <div class="fileDeck" aria-label="Выберите том">${coversOnly.map(book).join('')}</div>
+ <div class="fileTabs">${coversOnly.map((title,v)=>act('pick:'+v,'<i></i>','fileDot',title+(v?' · закрыто':''))).join('')}</div></div>
+ </section>${subNav('library')}</div>`;
+ initDeck($('.fileDeck'))
 }
-function flip() {}
 
+function syncDemoDeck(cards,selected,pos){
+ cards.forEach((card,v)=>{
+   const n=pos(v),sel=n===0,locked=sel&&v!==0;
+   card.dataset.level=['front','middle','back','last'][n];
+   card.setAttribute('aria-current',String(sel));
+   card.setAttribute('aria-disabled',String(locked));
+   card.dataset.do=sel?(locked?'lockedVolume':'volume:0'):'pick:'+v;
+   card.title=(sel?'':'Выбрать том · ')+coversOnly[v]+(v?' · недоступно в демо':'');
+   card.setAttribute('aria-label',card.title)
+ });
+ const button=$('.resume');
+ button.dataset.do=selected?'lockedVolume':'resume';
+ button.setAttribute('aria-disabled',String(!!selected));
+ button.innerHTML=selected?ico('lock',23):ico('arrow',28);
+ button.title=selected?'Том недоступен в демо':S.mark[0]?'Продолжить чтение':'Начать чтение';
+ button.setAttribute('aria-label',button.title);
+}
+
+function flip(dir){$('.fileDeck')?.move(dir)}
+function initDeck(deck){
+ let selected=0;
+ const dots=deck.nextElementSibling;
+ const lights=$('.volumes .planet > div');
+ // The highlight rolls under the orbit, without scaling or replacing the planet.
+ function tintBook(i,dir){
+   dots.style.setProperty('--index',i);
+   if(reduced()||!lights.animate)return;
+   const glow=document.createElement('span');
+   glow.className='page-glint';
+   const card=cards[i];
+   glow.style.setProperty('--flare',card.style.getPropertyValue('--tone'));
+   glow.style.setProperty('--spill',card.style.getPropertyValue('--glow'));
+   const number=$('.countNum',dir>0?card:ghosts[i].el);
+   number.animate([{translate:'0 '+(dir*.26)+'em',opacity:.1},{translate:'0 0',opacity:1}],
+     {duration:485,delay:Math.max(0,1-Math.abs(offset))*295,easing:'cubic-bezier(.27,.025,.17,1)',fill:'backwards'});
+   lights.append(glow);
+   const a=glow.animate([
+     {transform:'translate3d(0,'+dir*27+'%,0) rotate(-17deg)',opacity:0},
+     {opacity:.68,offset:.46},{transform:'translate3d(0,'+dir*-36+'%,0) rotate(23deg)',opacity:0}
+   ],{duration:860,easing:'cubic-bezier(.32,.08,.28,.99)'});
+   a.oncancel=a.onfinish=()=>glow.remove()
+ }
+ const cards=$$('.volumeFile',deck);
+ let drag=null,until=0,wheel=0,total=0,frame=0,offset=0,settling=false,queue=0,h=deck.clientHeight;
+ const N=cards.length,pos=v=>(v-selected+N)%N;
+ const map=(n,min,max)=>Math.max(0,Math.min(1,(n-min)/(max-min)));
+ const smooth=x=>x*x*(3-2*x);
+ const parts=el=>({el,small:$('.fileShort',el),inside:$('.fileInside',el),ja:$('.fileJP',el)});
+ const nodes=cards.map(parts);
+ const ghosts=cards.map(card=>{
+  const el=card.cloneNode(true);el.inert=true;el.setAttribute('aria-hidden','true');el.removeAttribute('data-do');el.classList.add('fileEcho');el.hidden=true;deck.append(el);return parts(el)
+ });
+ function sync(){
+  dots.style.setProperty('--index',selected);
+  if(!S.seen.flat().length) $('.authorYears').firstChild.data=(selected===3?'Продолжение':'1979 — 1982')+' ';
+  syncDemoDeck(cards,selected,pos);
+  $$('.fileDot').forEach((el,v)=>el.setAttribute('aria-pressed',String(v===selected)));
+ }
+ function paint(node,n){
+   const {el,small,inside,ja}=node,leaving=map(-n,0,1),receding=map(n,N-1,N);
+   const compact=smooth(map(n,.11,.73)),j=Math.max(0,Math.min(N-1,n));
+   const y=(.405-j*.129)+leaving*.47+receding*.055;
+   const scale=1-.032*j-.07*receding;
+   const alpha=(1-smooth(map(leaving,.52,.97)))*(1-smooth(map(receding,.18,.94)));
+   el.style.transform=`translate3d(0,${Number.isInteger(n)?Math.round(y*h):(y*h).toFixed(2)}px,0) rotateX(${(-leaving*83).toFixed(2)}deg) scale(${scale.toFixed(5)})`;
+   el.style.zIndex=Math.round(40-10*n);el.style.opacity=alpha;
+   small.style.opacity=smooth(map(n,.42,.9));
+   inside.style.opacity=(1-smooth(map(n,.02,.57)))*(1-smooth(map(leaving,.35,.74)));
+   inside.style.transform=`translateY(${(-compact*10).toFixed(2)}px)`;
+   ja.style.transform=`scale(${1-compact*.15})`;
+ }
+ function draw(f){
+   offset=f;
+   for(let v=0;v<N;v++){
+    paint(nodes[v],pos(v)-f);
+    const ghost=ghosts[v],show=f>0?pos(v)===0:f<0&&pos(v)===N-1;
+    if(ghost.el.hidden===show)ghost.el.hidden=!show;
+    if(show)paint(ghost,f>0?N-f:-1-f)
+   }
+ }
+ function settle(dir){
+  settling=true;
+  const from=offset,duration=reduced()?0:Math.max(175,Math.min(1,Math.abs(dir-from))*(dir?825:420));
+  const start=performance.now();
+  if(dir){
+    const target=(selected+dir+N)%N;appearance(target);tintBook(target,dir);
+    $$('.fileDot').forEach((el,v)=>el.setAttribute('aria-pressed',String(v===target)))
+  }
+  function frameStep(now){
+   const t=duration?map(now-start,0,duration):1;
+   if(t<1){
+    const ease=from===0?t*t*(3-2*t):1-Math.pow(1-t,3);
+    draw(from+(dir-from)*ease);frame=requestAnimationFrame(frameStep);return
+   }
+   if(dir){selected=(selected+dir+N)%N}
+   settling=false;draw(0);sync();
+   const next=queue;queue=0;if(next&&next!==selected+1)request(next-1-selected)
+  }
+  if(duration)frame=requestAnimationFrame(frameStep);else frameStep(start)
+ }
+ function request(d){
+  const n=((selected+d)%N+N)%N;
+  if(settling){queue=n+1;return}
+  if(n!==selected){if(pos(n)===2)queue=n+1;settle(pos(n)<=2?1:-1)}
+ }
+ deck.move=request;deck.pick=n=>request(n-selected);
+ sync();draw(0);
+ const observer=new ResizeObserver(()=>{h=deck.clientHeight;draw(offset)});observer.observe(deck);
+ deck.addEventListener('pointerdown',e=>{
+   if(e.button||!e.isPrimary||settling)return;
+   const el=e.target.closest('button');
+   if(!el)return;
+   drag={x:e.clientX,y:e.clientY,el,start:performance.now()};
+   el.setPointerCapture(e.pointerId)
+ });
+ deck.onpointermove=e=>{
+   if(!drag||reduced())return;
+   const dx=e.clientX-drag.x,dy=e.clientY-drag.y,d=Math.abs(dx)>Math.abs(dy)?dx:dy;
+   if(Math.abs(d)<4&&offset===0)return;
+   draw(Math.min(.96,Math.max(-.96,-d/(h*.65))))
+ };
+ deck.onpointercancel=()=>{if(drag){drag=null;settle(0)}};
+ deck.onpointerup=e=>{
+   if(!drag)return;
+   const dx=e.clientX-drag.x,dy=e.clientY-drag.y,d=Math.abs(dx)>Math.abs(dy)?dx:dy;
+   const fast=performance.now()-drag.start<240;drag=null;
+   if(Math.abs(d)>(fast?20:38)){until=performance.now()+240;settle(d<0?1:-1)}
+   else if(offset){until=performance.now()+170;settle(0)}
+ };
+ deck.addEventListener('click',e=>{if(settling||performance.now()<until){e.preventDefault();e.stopPropagation()}},true);
+ root.querySelector('.bookGrid').onwheel=e=>{
+   if(e.ctrlKey||Math.abs(e.deltaY)+Math.abs(e.deltaX)<1)return;
+   const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+   const now=performance.now();
+   if(now-wheel>135)total=0;
+   wheel=now;
+   if(total===Infinity)return;
+   total+=delta;
+   if(Math.abs(total)>22){request(Math.sign(total));total=Infinity}
+ };
+ const stopTide=tideMotion();
+ disposeView=()=>{stopTide();observer.disconnect();cancelAnimationFrame(frame)}
+}
+
+// Preserve the published sampler's compact episode indices in local storage.
+// The table of contents and visible URLs use the printed chapter numbers.
+const tocMinutes=[6,1,3,3,3,1,3,1,8,4,2,2,1,1,2,1,2,1,3,4,1,6,1,1,1,2,3,3,2,1,6,4,2,2,4,3,3,2,2,2,2];
+const demoContents=tocMinutes.map((mins,j)=>{
+ const episode=demoNumbers.indexOf(j+1),chapter=BOOKS[0].chapters[episode];
+ if(chapter)return {...chapter,episode};
+ const afterword=j===tocMinutes.length-1;
+ return {episode,num:afterword?'':String(j+1),title:afterword?'Послесловие':'',mins,events:[]}
+});
+const printNumber=(name,c)=>['read','front','chapters'].includes(name)?demoNumbers[c]:c+1;
+function demoChapterButton(button,chosen,mark,stop){
+ const selected=demoContents[chosen],i=selected?.episode;
+ const unavailable=i===-1,waiting=stop&&i>stop.c;
+ button.dataset.do=unavailable?'lockedChapter':!selected?'resume':waiting?'chapter:'+stop.c:'chapter:'+i;
+ button.setAttribute('aria-disabled',String(unavailable));
+ button.firstElementChild.textContent=unavailable?'Недоступно в демо':
+   !selected?(mark?'Продолжить чтение':'Начать чтение'):
+   waiting?'К главе '+ID(demoNumbers[stop.c]):'Открыть главу';
+}
 
 const groupNames=['','I','II','III','IV','V','VI','VII','VIII',''];
 
 function chapters(){
  const v=state.v,b=getVol(),m=S.mark[v],stop=nextObservation(v);
- const cur=Math.min(state.c,stop?.c??Infinity);
+ const cur=demoNumbers[Math.min(state.c,stop?.c??Infinity)]-1;
  root.innerHTML=`<div class="contents">
- <div class="contNav">${topbar(backTo('library','К книге'),btn('marks','bookmark','Закладки и заметки')+btn('settings','prefs','Настройки'))}</div>
+ <div class="contNav">${topbar(backTo('library','Тома'),btn('marks','bookmark','Закладки и заметки')+btn('settings','prefs','Настройки'))}</div>
  <section class="contName" data-issue="${v}"><div class="contLabel">${issueLine(v)}</div>${displayName(v)}${aboutPlate(v,"contPrint")}</section>
- <div class="contPages"><div class="contBar"><h2>${guideMode?'Эпизоды':'Главы'}</h2>${btn('layout',S.list?'layers':'list',guideMode?(S.list?'Номера эпизодов':'Список эпизодов'):(S.list?'Номера глав':'Список глав'))}</div>
- <div class="chapterScroll" tabindex="0" aria-label="${guideMode?'Эпизоды':'Главы книги'}"></div></div>
+ <div class="contPages"><div class="contBar"><h2>Главы</h2><span class="sampleCount">6 эпизодов в демо</span>${btn('layout',S.list?'layers':'list',S.list?'Номера глав':'Список глав')}</div>
+ <div class="chapterScroll" tabindex="0" aria-label="Главы книги"></div></div>
  <footer class="contFoot">${act('resume',`<span>${m?'Продолжить чтение':'Начать чтение'}</span>${ico('arrow',22)}`,'mainbtn')}</footer></div>`;
  storyLinks();
  const holder=$('.chapterScroll'),openButton=$('.contFoot button');
@@ -332,6 +509,7 @@ function chapters(){
    plate.classList.toggle('contPrint',!band)
  }
  narrow.addEventListener('change',mountPlate);
+ openButton.insertAdjacentHTML('beforeend',ico('lock',20).replace('<svg ','<svg class="onlyLock" '));
  let shownChapter;
  let rows=[],positions=[],h=0,pivot=0,raf=0,glide=null,settleTimer=0,flatAnchor=null;
  let lastFine=-Infinity,down=null,suppress=0;
@@ -347,12 +525,7 @@ function chapters(){
    const chosen=S.list?-1:centerIndex(holder.scrollTop);
    if(shownChapter===chosen)return;
    shownChapter=chosen;
-   openButton.dataset.do=chosen<0?'resume':'chapter:'+chosen;
-   const section=b.chapters[chosen];
-   openButton.firstElementChild.textContent=chosen<0?(m?'Продолжить чтение':'Начать чтение'):
-     stop&&chosen>stop.c?'К наблюдению':section.num?(guideMode?'Открыть эпизод':'Открыть главу'):
-     v===1&&chosen===0?'Открыть вступление':section.title.startsWith('Послесловие')?'Открыть послесловие':
-     section.title==='Эпилог'?'Открыть эпилог':'Открыть раздел';
+   demoChapterButton(openButton,chosen,m,stop);
  }
  // Keep a tap in the middle of a wheel gesture in sync with what is on screen.
  openButton.addEventListener('click',updateOpen);
@@ -423,23 +596,23 @@ function chapters(){
    const focus=keepFlat?flatAnchor.index:positions.length?centerIndex(holder.scrollTop):cur;
    positions=[];stopGlide();
    holder.classList.toggle('simple',!!S.list);
-   holder.innerHTML=(S.list?'':`<div class="openingStrip"><div class="chapterDeck"><span>${covers[v].date}</span><p>${esc(bindWords(covers[v].deck))}</p></div></div>`)+b.chapters.map((c,j)=>{
-     const beyond=stop&&j>stop.c;
+   holder.innerHTML=(S.list?'':`<div class="openingStrip"><div class="chapterDeck"><span>${covers[v].date}</span><p>${esc(bindWords(covers[v].deck))}</p></div></div>`)+demoContents.map((c,j)=>{
+     const locked=c.episode===-1,beyond=locked||!!(stop&&c.episode>stop.c);
      const event=!beyond&&(c.events.find(e=>unlocked(e)&&!visited(e))||c.events.find(unlocked)),active=j===cur&&m;
      const number=c.num?ID(+c.num):'';
-     const heading=guideMode&&beyond?'':c.num?c.title.replace(/^Глава\s+\d+\s*(?:·\s*)?/,''):c.title;
+     const heading=c.num&&beyond?'':c.num?c.title.replace(/^Глава\s+\d+\s*(?:·\s*)?/,''):c.title;
      const part=c.num?(v===2&&!guideMode?'Часть '+groupNames[c.group]:''):sectionName(v,j);
      const title=number&&(S.list||v!==2||guideMode)&&(!guideMode||!beyond)?heading:'';
-     const moment=event||c.events[0],signal=!event&&!guideMode?'lock':moment.id==='2-2432'?'light':moment.kind;
+     const moment=event||c.events[0],signal=!event&&!guideMode?'lock':moment?.id==='2-2432'?'light':moment?.kind;
      const glyph=beyond?`<span class="chapterSignal waiting" aria-hidden="true">${ico('lock',18)}</span>`:moment?`<span class="chapterSignal${event||guideMode?' ready':''}" aria-label="${event?esc(event.title):'Здесь есть наблюдение'}">${ico(signal,21)}</span>`:'';
      const depth=!number||S.list||reduced()?'':Array.from({length:8},(_,k)=>
        `<i class="chapterLayer" data-glyph="${number}" style="--z:${(k-4)*.012}em"></i>`).join('')+
        '<span class="chapterEdge">'+[...number].map(d=>`<i data-glyph="${d}"></i>`).join('')+'</span>';
      const ribbon=active?'<i class="chapterRibbon" aria-hidden="true"></i>':'';
      const face=`<span class="chapterFigure" aria-hidden="true"><span class="chapterOrbit">${depth}<b>${number||esc(bindWords(heading))}</b></span>${number?ribbon:''}</span>`;
-     const label=[part,c.num?(guideMode?'Эпизод ':'Глава ')+c.num:'',heading,c.mins+' мин',beyond?'Сначала завершите наблюдение':moment?'Есть наблюдение':''].filter(Boolean).join(' · ');
-     return act(`chapter:${j}`,`${face}<span class="chapterDetails">${part?`<span class="partNum">${part}</span>`:''}${title?`<strong>${esc(title)}</strong>`:''}<span class="chapterMins">${c.mins} мин${number?'':ribbon}</span></span>${glyph}`,
-       'chapterEntry'+(number?'':' unnumbered')+(active?' here':''),'',`data-cur="${j}" aria-label="${esc(label)}"${active?' aria-current="location"':''}`)
+     const label=[part,c.num?'Глава '+c.num:'',heading,c.mins+' мин',locked?'Не входит в демо':beyond?'Сначала завершите наблюдение':moment?'Есть наблюдение':''].filter(Boolean).join(' · ');
+     return act(locked?'lockedChapter':beyond?'waitingChapter':`chapter:${c.episode}`,`${face}<span class="chapterDetails">${part?`<span class="partNum">${part}</span>`:''}${title?`<strong>${esc(title)}</strong>`:''}<span class="chapterMins">${c.mins} мин${number?'':ribbon}</span></span>${glyph}`,
+       'chapterEntry'+(number?'':' unnumbered')+(active?' here':''),'',`data-cur="${j}" aria-disabled="${beyond}" aria-label="${esc(label)}"${active?' aria-current="location"':''}`)
    }).join('');
    mountPlate();
    rows=$$('.chapterEntry',holder);
@@ -541,7 +714,7 @@ function chapters(){
    down=null;settle()
  };
  holder.addEventListener('click',e=>{if(performance.now()<suppress)e.stopPropagation()},true);
- $('[data-do=layout]').onclick=e=>{S.list=!S.list;persist();const bb=e.currentTarget;bb.innerHTML=ico(S.list?'layers':'list');bb.title=guideMode?(S.list?'Номера эпизодов':'Список эпизодов'):(S.list?'Номера глав':'Список глав');bb.setAttribute('aria-label',bb.title);render()};
+ $('[data-do=layout]').onclick=e=>{S.list=!S.list;persist();const bb=e.currentTarget;bb.innerHTML=ico(S.list?'layers':'list');bb.title=S.list?'Номера глав':'Список глав';bb.setAttribute('aria-label',bb.title);render()};
  render();const ro=new ResizeObserver(measure);ro.observe(holder);disposeView=()=>{narrow.removeEventListener('change',mountPlate);releaseLight();stopGlide();ro.disconnect();cancelAnimationFrame(raf)}
 }
 
@@ -563,7 +736,10 @@ function actions(e){
    if(cmd!==state.name||!a.closest('.dock'))go(cmd);
    break;
  case 'resume':resume(v);break;
- case 'pick':flip(n-v);break;
+ case 'pick':$('.fileDeck')?.pick(n);break;
+ case 'lockedVolume':tip('В демо доступна «Слушай песню ветра»');break;
+ case 'lockedChapter':tip('Эта часть книги не входит в демо');break;
+ case 'waitingChapter':tip('Сначала пройдите эпизод в главе '+ID(demoNumbers[nextObservation(0)?.c??0]));break;
  case 'flip':flip(n);break;
  case 'volume':go('chapters',n);break;
  case 'chapter':go('front',v,n);break;

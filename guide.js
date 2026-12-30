@@ -1,3 +1,4 @@
+const demoNumbers=[1,3,9,10,15,24];
 /* Public companion. This entry point has no dependency on the private reader's library. */
 window.createGuide = function (moments) {
  const texts = {
@@ -33,7 +34,7 @@ window.createGuide = function (moments) {
      const [opening,ending]=texts[v+'-'+source];
      const start=p.length;
      p.push(opening,summary.replace(/([^.!?…])$/u,'$1.'),ending);
-     chapters.push({start,end:p.length,num:String(i+1),title:'Глава '+(i+1)+' · '+title,group:0,mins:1,part:''});
+     chapters.push({start,end:p.length,num:String(demoNumbers[i]),title:'Глава '+demoNumbers[i]+' · '+title,group:0,mins:1,part:''});
    });
    return {title:titles[v],p,chapters,notes:{},guide:true};
  });

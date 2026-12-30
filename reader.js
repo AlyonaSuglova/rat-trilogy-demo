@@ -98,7 +98,7 @@ function reader(){
  }
  const volumeName=b.title;
  root.innerHTML=`<div class="readerWrap ${S.quiet?'no-cues':''}">
- <header class="rTop">${act('chapters',ico('back',20),'rIcon rBack',guideMode?'К эпизодам':'К главам')}
+ <header class="rTop">${act('chapters',ico('back',20),'rIcon rBack',guideMode?'К главам':'К главам')}
  ${act('marks',ico('note',16),'rIcon rMarks','Заметки и закладки')}
  ${act('settings',`<span data-title-ink="${v}">${volumeName}</span><small>${ch.short}</small>`,'rBook','Настройки чтения')}
  ${act('settings','Аа','rIcon rSettings','Настройки чтения')}${act('pinCurrent',ico('bookmark',18),'rIcon','Поставить закладку','id="bookmarkCurrent"')}</header>

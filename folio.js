@@ -75,14 +75,14 @@ function sectionName(v,c){
 function frontispiece(){
  const {v,c}=state,b=getVol(),ch=b.chapters[c];
  const title=ch.num?ch.title.replace(/^Глава\s+\d+\s*(?:·\s*)?/,''):ch.title;
- const label=guideMode?'Эпизод':ch.num?(v===2?'Часть '+groupNames[ch.group]+'   /   Глава':'Глава'):sectionName(v,c);
+ const label=guideMode?'Глава':ch.num?(v===2?'Часть '+groupNames[ch.group]+'   /   Глава':'Глава'):sectionName(v,c);
  const num=ch.num?ID(+ch.num):'';
  const kind=num?(title?'named':'plain'):'special';
  const part=v===2&&ch.part&&ch.group<4?ch.part:'';
  const numeral=num?`<span class="front-number">${num}</span>`:'';
  root.innerHTML=`<article class="frontispiece ${kind}" data-issue="${v}" data-cut="${c%4}">
  ${impression(v,c)}
- <header class="frontTop">${act('chapters',ico('back',20)+(guideMode?'<span>Эпизоды</span>':'<span>Главы</span>'),'folioBack','К оглавлению')}<span data-title-ink="${v}">${esc(b.title)}</span></header>
+ <header class="frontTop">${act('chapters',ico('back',20)+(guideMode?'<span>Главы</span>':'<span>Главы</span>'),'folioBack','К оглавлению')}<span data-title-ink="${v}">${esc(b.title)}</span></header>
  <div class="frontMain">
  <h1 class="front-title" aria-label="${esc([label,num,title].filter(Boolean).join(' '))}">
    ${label?`<span class="front-section">${label}</span>`:''}
@@ -92,7 +92,7 @@ function frontispiece(){
  </div>
  <div class="frontMeta"><span lang="ja">${jp[v]}</span><span>${esc(part)}</span><span>${ch.mins} мин</span></div>
  <footer class="frontFoot">
- ${act('frontBack',ico('back',20),'frontPrev',guideMode?(c?'К предыдущему эпизоду':'К эпизодам'):(c?'Последняя страница предыдущей главы':'Назад к главам'))}
+ ${act('frontBack',ico('back',20),'frontPrev',guideMode?(c?'К предыдущему эпизоду':'К главам'):(c?'Последняя страница предыдущей главы':'Назад к главам'))}
  ${act('beginChapter','<span>Читать</span>'+ico('arrow',28),'beginChapter','Читать с первой страницы')}
  </footer></article>`;
  const page=$('.frontispiece');
